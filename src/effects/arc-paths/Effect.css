@@ -1,0 +1,74 @@
+.arc-paths {
+  position: relative;
+  display: grid;
+  gap: var(--space-5);
+  justify-items: center;
+}
+
+/* The items move by fixed distances in rem, so the scene has a fixed size in rem. */
+.arc-paths__scene {
+  position: relative;
+  width: 20rem;
+  height: 14.5rem;
+}
+
+.arc-paths__guides {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 20rem;
+  height: 10rem;
+}
+
+.arc-paths__guides path {
+  fill: none;
+  stroke: var(--color-border-strong);
+  stroke-width: 0.08;
+  stroke-dasharray: 0.08 0.4;
+  stroke-linecap: round;
+}
+
+.arc-paths__tray {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  display: flex;
+  align-items: end;
+  justify-content: center;
+  width: 8rem;
+  height: 5.75rem;
+  padding-block-end: var(--space-1);
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+}
+
+.arc-paths__tray--done {
+  left: 12rem;
+}
+
+/* The center of each item rests on the start of its guide line, 10rem from the top. */
+.arc-paths__item {
+  position: absolute;
+  top: 9rem;
+  width: 2rem;
+  height: 2rem;
+  margin-inline-start: -1rem;
+}
+
+.arc-paths__item--square {
+  border-radius: var(--radius-sm);
+  background: var(--color-shape-1);
+}
+
+.arc-paths__item--triangle {
+  background: var(--color-shape-3);
+  clip-path: polygon(50% 5%, 100% 95%, 0 95%);
+}
+
+.arc-paths__item--circle {
+  border-radius: var(--radius-full);
+  background: var(--color-shape-2);
+}

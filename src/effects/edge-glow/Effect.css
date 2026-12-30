@@ -1,0 +1,87 @@
+.edge-glow {
+  position: relative;
+  overflow: hidden;
+  width: 15rem;
+  height: 25rem;
+  padding: var(--space-6) var(--space-5);
+  border: 1px solid var(--color-border);
+  border-radius: var(--space-6);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-md);
+}
+
+.edge-glow__title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: var(--text-xl);
+}
+
+.edge-glow__status {
+  margin: 0 0 var(--space-4);
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+}
+
+/* The empty rows and the real rows share one cell, so nothing moves when they swap. */
+.edge-glow__body {
+  display: grid;
+}
+
+.edge-glow__layer {
+  display: grid;
+  grid-area: 1 / 1;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.edge-glow__row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 3rem;
+  font-size: var(--text-sm);
+  border-block-end: 1px solid var(--color-border);
+}
+
+.edge-glow__row--empty {
+  border: 0;
+  border-radius: var(--radius-md);
+  background: var(--color-surface-strong);
+}
+
+.edge-glow__time {
+  color: var(--color-text-muted);
+}
+
+/* The mask keeps the light strong at the edges and clears the middle. Its color does
+   not show; only how solid it is matters. */
+.edge-glow__light {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: inherit;
+  pointer-events: none;
+  --edge: var(--color-text), transparent 1.75rem calc(100% - 1.75rem), var(--color-text);
+  mask-image: linear-gradient(90deg, var(--edge)), linear-gradient(var(--edge));
+}
+
+/* A square larger than the frame's diagonal, so its corners never show as it turns. */
+.edge-glow__colors {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 36rem;
+  height: 36rem;
+  margin: -18rem;
+  background: conic-gradient(
+    var(--color-shape-2),
+    var(--color-shape-6),
+    var(--color-shape-3),
+    var(--color-shape-1),
+    var(--color-accent),
+    var(--color-shape-4),
+    var(--color-shape-2)
+  );
+}

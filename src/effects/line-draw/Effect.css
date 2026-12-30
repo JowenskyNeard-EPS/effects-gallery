@@ -1,0 +1,25 @@
+.line-draw {
+  width: min(100%, 22rem);
+  aspect-ratio: 240 / 196;
+}
+
+.line-draw__line {
+  fill: none;
+  stroke: var(--color-text);
+  stroke-width: 3;
+  stroke-dasharray: 1 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.line-draw__line--sail {
+  stroke: var(--color-shape-2);
+}
+
+.line-draw__line--sun {
+  stroke: var(--color-shape-3);
+}
+
+.line-draw__line--sea {
+  stroke: var(--color-shape-1);
+}

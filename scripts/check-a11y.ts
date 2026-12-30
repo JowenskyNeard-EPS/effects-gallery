@@ -10,9 +10,11 @@ import { preview } from 'vite';
 
 const BUILD_DIR = 'storybook-static';
 /** Pages mostly wait for effects to settle, so many can share one browser. */
-const WORKERS = 10;
-/** Long enough for one-shot effects to finish, so axe sees the settled frame. */
-const SETTLE_MS = 2500;
+const WORKERS = 18;
+/** Every effect stops within 5 seconds, so axe then sees its final frame. */
+const SETTLE_MS = 5500;
+/** Still versions only need time to render. */
+const STILL_SETTLE_MS = 1000;
 
 /** Rules that are off, each with the reason. Keep this list short. */
 const EXCEPTIONS: Record<string, string> = {
@@ -45,7 +47,7 @@ async function runCheck(browser: Browser, baseUrl: string, check: Check): Promis
     await page.waitForSelector(`${root} > *`);
     // Without this, a broken theme switch would test the light theme twice.
     await page.waitForSelector(`html[data-theme="${theme}"]`, { state: 'attached' });
-    await page.waitForTimeout(SETTLE_MS);
+    await page.waitForTimeout(id.endsWith('--reduced-motion') ? STILL_SETTLE_MS : SETTLE_MS);
     await page.addScriptTag({ path: axePath });
     const results = await page.evaluate(
       (rules) =>

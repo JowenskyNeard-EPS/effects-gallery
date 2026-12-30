@@ -1,0 +1,61 @@
+.eyes {
+  display: flex;
+  align-items: end;
+  border-block-end: 3px solid var(--color-border-strong);
+}
+
+.eyes__friend {
+  display: flex;
+  box-sizing: border-box;
+  gap: var(--space-1);
+  justify-content: center;
+  padding-block-start: var(--space-5);
+}
+
+.eyes__friend--tall {
+  width: 6rem;
+  height: 13rem;
+  border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+  background: var(--color-shape-4);
+}
+
+.eyes__friend--round {
+  width: 7rem;
+  height: 7rem;
+  border-radius: var(--radius-full) var(--radius-full) 0 0;
+  background: var(--color-shape-6);
+}
+
+.eyes__friend--wide {
+  width: 7rem;
+  height: 10rem;
+  padding-inline-start: var(--space-4);
+  border-radius: var(--space-8) var(--radius-lg) 0 0;
+  background: var(--color-shape-1);
+}
+
+.eyes__eye {
+  display: grid;
+  place-items: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: var(--radius-full);
+  background: var(--color-bg);
+}
+
+.eyes__pupil {
+  width: 1rem;
+  height: 1rem;
+  border-radius: var(--radius-full);
+  background: var(--color-text);
+}
+
+/* The text and background colors swap in the dark theme. Eyes stay light with dark
+   pupils, so they swap back. */
+[data-theme='dark'] .eyes__eye {
+  background: var(--color-text);
+}
+
+[data-theme='dark'] .eyes__pupil {
+  background: var(--color-bg);
+}

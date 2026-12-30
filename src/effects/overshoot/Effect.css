@@ -1,0 +1,60 @@
+.overshoot {
+  --block: clamp(4rem, 14vw, 6rem);
+
+  display: grid;
+  gap: var(--space-2);
+  /* Three widths to the target, then room for the block to go past it. */
+  width: calc(var(--block) * 5);
+  font-family: var(--font-display);
+  font-size: var(--text-sm);
+}
+
+.overshoot__track {
+  grid-row: 2;
+  position: relative;
+  height: calc(var(--block) + var(--space-3));
+  border-block-end: 2px solid var(--color-border-strong);
+}
+
+.overshoot__block,
+.overshoot__target {
+  position: absolute;
+  inset-block-end: 0;
+  inset-inline-start: calc(var(--block) * 3);
+  width: var(--block);
+  height: var(--block);
+  border-radius: var(--radius-md);
+}
+
+.overshoot__block {
+  background: var(--color-shape-6);
+}
+
+.overshoot__target {
+  outline: 2px dashed var(--color-text);
+  outline-offset: 2px;
+}
+
+.overshoot__peak {
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: calc(var(--block) * 4.75);
+  border-inline-start: 2px dotted var(--color-border-strong);
+}
+
+.overshoot__label {
+  margin: 0;
+  color: var(--color-text-muted);
+}
+
+.overshoot__label--target {
+  grid-row: 3;
+  justify-self: end;
+  width: calc(var(--block) * 3);
+  text-align: center;
+}
+
+.overshoot__label--peak {
+  grid-row: 1;
+  justify-self: end;
+}

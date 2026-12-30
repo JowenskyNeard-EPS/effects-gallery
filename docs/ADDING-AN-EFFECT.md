@@ -13,11 +13,16 @@ Create `src/effects/<name>/` with these three files. Copy `count-up` to start.
 ## 2. Build the effect
 
 - Use one animation library. Motion is the default. GSAP is only for scroll timelines.
-- Read durations and easings from `src/tokens/generated/tokens.ts`.
+- Read durations and easings from `src/tokens/generated/tokens.ts` where one fits. Steps
+  that need their own timing can use their own numbers.
 - Use CSS variables such as `var(--color-accent)` for every color. Hex values, color
   functions and color names fail the check.
 - Need a new color or size? Add it to `tokens/tokens.source.ts` and run
   `npm run tokens`. A new color also needs a contrast pair there.
+- Play on mount, because Replay mounts the effect again. An effect that people trigger
+  plays one short demo first.
+- Stop moving within 5 seconds unless the reader is using the effect.
+- Use `SceneArt` from `src/lib` in place of photos, and `MainButton` for a main button.
 - Stop animations, timers and listeners when the component unmounts.
 
 ## 3. Respect the reader

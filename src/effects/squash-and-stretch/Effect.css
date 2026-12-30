@@ -1,0 +1,34 @@
+.squash-and-stretch {
+  position: relative;
+  width: 16rem;
+  height: 15rem;
+  border-block-end: 2px solid var(--color-border-strong);
+}
+
+.squash-and-stretch__ball,
+.squash-and-stretch__shadow {
+  position: absolute;
+  inset-inline: 0;
+  margin-inline: auto;
+}
+
+.squash-and-stretch__ball {
+  inset-block-end: 0;
+  width: 5rem;
+  height: 5rem;
+  border-radius: var(--radius-full);
+  background:
+    radial-gradient(circle at 32% 28%, var(--color-sheen) 0 11%, transparent 12%),
+    linear-gradient(transparent 42%, var(--color-shape-3) 42% 58%, transparent 58%),
+    var(--color-shape-6);
+  /* The ball must press against the ground, not shrink around its center. */
+  transform-origin: bottom;
+}
+
+.squash-and-stretch__shadow {
+  inset-block-end: -0.9rem;
+  width: 6rem;
+  height: 0.6rem;
+  border-radius: 50%;
+  background: var(--color-surface-strong);
+}

@@ -1,0 +1,41 @@
+.glitch {
+  position: relative;
+  overflow: hidden;
+  width: min(100%, 26rem);
+  height: 17.5rem;
+  border-radius: var(--radius-md);
+}
+
+.glitch,
+.glitch__slice {
+  background: linear-gradient(var(--color-shape-4), var(--color-shape-2) 55%, var(--color-shape-6));
+}
+
+.glitch__slice,
+.glitch__shapes {
+  position: absolute;
+  inset: 0;
+}
+
+.glitch__shapes {
+  --sun: var(--color-shape-3);
+  --near: var(--color-text);
+  --far: var(--color-shape-4);
+  background:
+    radial-gradient(circle at 22% 150%, var(--near) 0 44%, transparent 44.4%),
+    radial-gradient(circle at 78% 165%, var(--far) 0 54%, transparent 54.4%),
+    radial-gradient(circle at 60% 42%, var(--sun) 0 17%, transparent 17.4%);
+}
+
+/* One solid color each. They sit behind the real shapes, so only their edges show. */
+.glitch__shapes--copy-1 {
+  --sun: var(--color-shape-1);
+  --near: var(--color-shape-1);
+  --far: var(--color-shape-1);
+}
+
+.glitch__shapes--copy-2 {
+  --sun: var(--color-bg);
+  --near: var(--color-bg);
+  --far: var(--color-bg);
+}

@@ -1,0 +1,66 @@
+.ascii-reveal {
+  position: relative;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  width: min(100%, 40rem);
+  height: 19rem;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background: var(--color-bg);
+}
+
+.ascii-reveal__text {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  overflow: hidden;
+  font-family: var(--font-display);
+  /* The pixel font is drawn on an 11 pixel grid, so this size is the sharpest. */
+  font-size: 11px;
+  line-height: 1;
+  user-select: none;
+}
+
+.ascii-reveal__text--soft {
+  color: var(--color-text-muted);
+  filter: blur(3px);
+  opacity: 0.45;
+}
+
+.ascii-reveal__text--sharp {
+  background: var(--color-bg);
+  color: var(--color-accent);
+}
+
+.ascii-reveal__keys {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+}
+
+/* Inside the edge, because the parent would cut off an outline outside it. */
+.ascii-reveal__keys:focus-visible {
+  outline-offset: -4px;
+}
+
+/* A solid panel, so the text over the texture keeps its contrast. */
+.ascii-reveal__content {
+  position: relative;
+  padding: var(--space-4) var(--space-5);
+  border-radius: var(--radius-md);
+  background: var(--color-bg);
+  text-align: center;
+  pointer-events: none;
+}
+
+.ascii-reveal__title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: var(--text-xl);
+}
+
+.ascii-reveal__lead {
+  margin: 0;
+  color: var(--color-text-muted);
+}

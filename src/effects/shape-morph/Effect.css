@@ -1,0 +1,30 @@
+.shape-morph {
+  width: 14rem;
+  height: 14rem;
+}
+
+.shape-morph__shape {
+  fill: var(--color-shape-2);
+  stroke: var(--color-shape-2);
+  stroke-width: 8;
+  stroke-linejoin: round;
+}
+
+/* The times match the morph in Effect.tsx, so shape and color change together. */
+.shape-morph__shape--recolor {
+  animation: shape-morph-recolor 3s var(--ease-in-out) both;
+}
+
+@keyframes shape-morph-recolor {
+  0%,
+  12% {
+    fill: var(--color-shape-3);
+    stroke: var(--color-shape-3);
+  }
+
+  45%,
+  57% {
+    fill: var(--color-shape-1);
+    stroke: var(--color-shape-1);
+  }
+}

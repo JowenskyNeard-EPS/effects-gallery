@@ -1,0 +1,117 @@
+.search-bar {
+  --height: 3.5rem;
+  /* From the edge of the open bar to the edge of the round button in its middle. */
+  --side: calc(50cqi - var(--height) / 2);
+  --move: var(--duration-slow) var(--ease-in-out);
+
+  position: relative;
+  /* Makes 1cqi a share of this bar, so its parts can measure from its edges. */
+  container-type: inline-size;
+  width: min(22rem, 100%);
+  height: var(--height);
+}
+
+.search-bar[data-still='true'] {
+  --move: 0s;
+}
+
+.search-bar__toggle,
+.search-bar__close {
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-full);
+  cursor: pointer;
+}
+
+.search-bar__toggle {
+  position: absolute;
+  z-index: var(--z-raised);
+  width: var(--height);
+  height: var(--height);
+  background: var(--color-accent);
+  color: var(--color-on-accent);
+  transform: translateX(var(--side));
+  transition: transform var(--move);
+}
+
+.search-bar[data-open='true'] .search-bar__toggle {
+  transform: none;
+}
+
+/* Full size from the start. Only the clip opens, in step with the button. */
+.search-bar__bar {
+  position: relative;
+  display: flex;
+  align-items: center;
+  box-sizing: border-box;
+  height: 100%;
+  padding-inline: calc(var(--height) + var(--space-3)) var(--space-2);
+  border: 2px solid var(--color-border-strong);
+  border-radius: var(--radius-full);
+  background: var(--color-surface);
+  clip-path: inset(0 var(--side) round 999px);
+  transition: clip-path var(--move);
+}
+
+.search-bar[data-open='true'] .search-bar__bar {
+  clip-path: inset(0 0px round 999px);
+}
+
+/* A second border that moves with the clip, so the open end is always closed off. */
+.search-bar__bar::after {
+  content: '';
+  position: absolute;
+  inset: -2px;
+  border: 2px solid;
+  border-color: inherit;
+  border-radius: inherit;
+  transform: translateX(calc(-1 * var(--side)));
+  transition: transform var(--move);
+  pointer-events: none;
+}
+
+.search-bar[data-open='true'] .search-bar__bar::after {
+  transform: none;
+}
+
+/* The clip would cut an outline off, so the border shows the focus instead. */
+.search-bar__bar:has(.search-bar__field:focus-visible) {
+  border-color: var(--color-focus);
+}
+
+.search-bar__field {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: var(--color-text);
+  font: inherit;
+}
+
+.search-bar__field::placeholder {
+  color: var(--color-text-muted);
+  opacity: 1;
+}
+
+.search-bar__close {
+  width: 2.5rem;
+  height: 2.5rem;
+  background: transparent;
+  color: var(--color-text);
+}
+
+.search-bar__close:focus-visible {
+  outline-offset: -2px;
+}
+
+.search-bar__icon {
+  width: 1.5rem;
+  height: 1.5rem;
+  fill: none;
+  stroke: currentcolor;
+  stroke-width: 2;
+  stroke-linecap: round;
+}

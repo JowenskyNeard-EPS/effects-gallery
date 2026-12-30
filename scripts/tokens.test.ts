@@ -33,12 +33,12 @@ test('contrast refuses see-through colors', () => {
   assert.throws(() => contrast('sheen', 'bg', 'light'), /see-through/);
 });
 
-test('every shape color is covered by a contrast pair', () => {
-  const covered = new Set(contrastPairs.map((pair) => pair.fg));
-  const shapes = (Object.keys(colors) as (keyof typeof colors)[]).filter((name) =>
-    name.startsWith('shape-'),
-  );
-  for (const shape of shapes) assert.ok(covered.has(shape), `${shape} has no pair`);
+test('every color has a contrast pair, unless it is only decoration', () => {
+  const decoration = ['border', 'sheen', 'shadow'];
+  const covered = new Set<string>(contrastPairs.flatMap(({ fg, bg }) => [fg, bg]));
+  for (const name of Object.keys(colors)) {
+    assert.ok(covered.has(name) || decoration.includes(name), `${name} has no pair`);
+  }
 });
 
 test('CSS has the fallback before oklch, in both themes', () => {

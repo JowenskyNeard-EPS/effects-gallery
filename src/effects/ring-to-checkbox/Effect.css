@@ -1,0 +1,42 @@
+.ring-to-checkbox {
+  display: grid;
+  gap: var(--space-3);
+  justify-items: center;
+  width: 100%;
+}
+
+.ring-to-checkbox__picture {
+  width: 9rem;
+  height: 9rem;
+}
+
+.ring-to-checkbox__track,
+.ring-to-checkbox__ring,
+.ring-to-checkbox__check {
+  fill: none;
+  stroke-width: 7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.ring-to-checkbox__track {
+  stroke: var(--color-surface-strong);
+}
+
+.ring-to-checkbox__ring {
+  stroke: var(--color-accent);
+}
+
+.ring-to-checkbox__fill {
+  fill: var(--color-accent);
+}
+
+.ring-to-checkbox__check {
+  stroke: var(--color-on-accent);
+}
+
+.ring-to-checkbox__status {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: var(--text-lg);
+}

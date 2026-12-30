@@ -1,0 +1,65 @@
+/* Large enough to hold the whole burst, so nothing spills over the page. */
+.burst {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 16rem;
+  height: 16rem;
+}
+
+.burst__rays {
+  position: absolute;
+  inset: 0;
+}
+
+/* A point in the center. Each ray turns around it, and its piece moves along the ray. */
+.burst__ray {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0;
+  height: 0;
+}
+
+.burst__piece {
+  position: absolute;
+  border-radius: var(--radius-full);
+}
+
+.burst__piece--line {
+  top: -0.125rem;
+  width: 1.5rem;
+  height: 0.25rem;
+}
+
+.burst__piece--dot {
+  top: -0.25rem;
+  width: 0.5rem;
+  height: 0.5rem;
+}
+
+.burst__button {
+  position: relative;
+  width: 4rem;
+  height: 4rem;
+  padding: var(--space-3);
+  border: 2px solid var(--color-border-strong);
+  border-radius: var(--radius-full);
+  background: var(--color-surface);
+  cursor: pointer;
+}
+
+.burst__button svg {
+  display: block;
+}
+
+.burst__button path {
+  fill: none;
+  stroke: var(--color-shape-3);
+  stroke-width: 2;
+  stroke-linejoin: round;
+}
+
+.burst__button[aria-pressed='true'] path {
+  fill: var(--color-shape-3);
+}
