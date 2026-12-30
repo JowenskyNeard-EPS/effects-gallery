@@ -9,7 +9,7 @@ const meta = {
     effect: {
       description: 'The image breaks and shifts as a digital error does.',
       appliesTo: ['Game sites', 'Music pages', 'Error pages'],
-      needs: ['CSS only'],
+      needs: ['A timer, no animation library'],
       notes:
         'The image changes less than 3 times per second and ends clean. Faster flashing can cause seizures, so do not shorten the steps.',
     } satisfies EffectInfo,

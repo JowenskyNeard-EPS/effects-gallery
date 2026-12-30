@@ -8,7 +8,7 @@ const meta = {
   args: { text: 'Good motion explains what just changed.', charactersPerSecond: 18 },
   argTypes: {
     text: { control: 'text' },
-    charactersPerSecond: { control: { type: 'range', min: 5, max: 40, step: 1 } },
+    charactersPerSecond: { control: { type: 'range', min: 10, max: 40, step: 1 } },
   },
   parameters: {
     effect: {
