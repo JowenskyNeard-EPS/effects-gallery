@@ -4,7 +4,9 @@ import { useReducedMotion } from '../../lib/useReducedMotion';
 import { duration, easing } from '../../tokens/generated/tokens';
 import './Effect.css';
 
-export function LightSweep({ children, ...buttonProps }: ComponentProps<'button'>) {
+type LightSweepProps = Omit<ComponentProps<'button'>, 'className' | 'type'>;
+
+export function LightSweep({ children, ...buttonProps }: LightSweepProps) {
   const reducedMotion = useReducedMotion();
 
   return (

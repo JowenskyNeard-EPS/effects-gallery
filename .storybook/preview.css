@@ -50,3 +50,17 @@
   background: var(--color-surface-strong);
   font-size: var(--text-sm);
 }
+
+/* Wide tables scroll inside themselves and long code wraps, so docs fit on a phone. */
+@media (width < 48rem) {
+  .sbdocs-content table {
+    display: block;
+    max-width: 100%;
+    overflow-x: auto;
+  }
+
+  .sbdocs-content :not(pre) > code {
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+}
