@@ -1,5 +1,5 @@
 import { motion } from 'motion/react';
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { SceneArt } from '../../lib/SceneArt';
 import { useReducedMotion } from '../../lib/useReducedMotion';
 import { duration, easing } from '../../tokens/generated/tokens';
@@ -13,13 +13,20 @@ const ICONS = {
 export function IconSwap() {
   const reducedMotion = useReducedMotion();
   const [playing, setPlaying] = useState(reducedMotion);
+  const demoTimer = useRef<ReturnType<typeof setTimeout>>(undefined);
   const action = playing ? 'Pause' : 'Play';
 
   useEffect(() => {
     if (reducedMotion) return;
-    const timer = setTimeout(() => setPlaying(true), 600);
-    return () => clearTimeout(timer);
+    demoTimer.current = setTimeout(() => setPlaying(true), 600);
+    return () => clearTimeout(demoTimer.current);
   }, [reducedMotion]);
+
+  function toggle() {
+    // The demo must not undo what the user just chose.
+    clearTimeout(demoTimer.current);
+    setPlaying(!playing);
+  }
 
   return (
     <div className="icon-swap">
@@ -34,7 +41,7 @@ export function IconSwap() {
         className="icon-swap__button"
         type="button"
         aria-label={action}
-        onClick={() => setPlaying(!playing)}
+        onClick={toggle}
       >
         {Object.entries(ICONS).map(([name, path]) => (
           <motion.svg

@@ -37,6 +37,8 @@ decorators only on stories. The Storybook sidebar always uses the light theme.
 
 `useReducedMotion()` is the only switch. It follows the system setting unless a story
 overrides it, which is how each Reduced Motion story works on any computer.
+`EffectStage` mounts the effect again when the setting changes, so an effect that is
+playing stops at once.
 
 ## Replay
 
