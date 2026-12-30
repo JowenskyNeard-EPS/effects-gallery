@@ -1,0 +1,37 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+
+<Meta title="Motion rules" />
+
+# Motion rules
+
+Every effect in the gallery follows these rules.
+
+## Motion has a job
+
+An effect shows what changed, where something came from, or what to look at. If it does
+none of these, leave it out.
+
+## People can turn it off
+
+When the system asks for reduced motion, the effect shows a still frame with the same
+information. It does not play a shorter version.
+
+## The page stays usable
+
+- An effect never blocks the keyboard or takes focus.
+- An effect never moves the content around it.
+- Screen readers get the real content at once.
+
+## Flashing is limited
+
+Impact shake, Burst and Glitch flash 3 times per second or fewer. Faster flashing can
+cause seizures.
+
+## Timing comes from tokens
+
+Short durations suit small changes such as an icon. Long durations suit large ones such
+as a full-screen transition. The **Tokens** page lists them all.
+
+## One library per effect
+
+Motion runs the interface effects. GSAP runs scroll timelines only.

@@ -1,22 +1,46 @@
 # Effects Gallery
 
-A Storybook site that collects motion and visual effects for the web. Each effect
-has a live demo, a reduced-motion version, and short notes on where it applies and
-what it needs.
+A Storybook site that collects motion and visual effects for the web. Each effect has a
+live demo, a reduced-motion version, and short notes on where it applies and what it
+needs.
+
+## Start
+
+You need Node 24 or newer.
+
+```bash
+npm ci
+npm run storybook
+```
+
+Storybook opens at http://localhost:6006.
+
+## Check your work
+
+```bash
+npm run check
+npm run build-storybook
+npx playwright install --only-shell chromium
+npm run check:a11y
+```
+
+`npm run check` runs the types, lint, tests, token checks and effect checks. The
+accessibility check needs the built site and Chromium. You install Chromium only once.
 
 ## Status
 
-Just started. This commit holds only this file and [CLAUDE.md](CLAUDE.md), the
-working rules for the repo. Setup steps will be added with the tooling.
+- **Built:** Count up, Typewriter and Light sweep.
+- **Next:** the other 24 Phase 1 effects.
+- **Later:** the 23 ideas in [the backlog](docs/EFFECTS-BACKLOG.md).
 
-## Plan
+## Read more
 
-1. **Foundation:** design tokens, tooling, CI, docs, and 3 starter effects
-   (Count up, Typewriter, Light sweep).
-2. **Phase 1:** the other 24 effects, for 27 in total.
-3. **Phase 2:** a backlog of further ideas, listed but not built.
+- [How it is built](docs/ARCHITECTURE.md)
+- [How to add an effect](docs/ADDING-AN-EFFECT.md)
+- [Working rules](CLAUDE.md)
 
-## Stack
+## Credits
 
-Storybook, React, Vite and TypeScript, with plain CSS and design tokens. Motion
-drives UI effects. GSAP is used only for scroll timelines.
+- Colors: [Flexoki](https://github.com/kepano/flexoki) by Steph Ango, MIT
+- Font: [Departure Mono](https://departuremono.com) by Helena Zhang, SIL Open Font License
+- Animation: [Motion](https://motion.dev), MIT
