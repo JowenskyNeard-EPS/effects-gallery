@@ -13,7 +13,8 @@ Create `src/effects/<name>/` with these three files. Copy `count-up` to start.
 ## 2. Build the effect
 
 - Use one animation library. Motion is the default. GSAP is only for scroll timelines.
-- Read durations and easings from `src/tokens/generated/tokens.ts`.
+- Read durations and easings from `src/tokens/generated/tokens.ts` where one fits. Steps
+  that need their own timing can use their own numbers.
 - Use CSS variables such as `var(--color-accent)` for every color. Hex values, color
   functions and color names fail the check.
 - Need a new color or size? Add it to `tokens/tokens.source.ts` and run
