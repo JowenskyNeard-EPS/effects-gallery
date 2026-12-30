@@ -39,21 +39,19 @@ export function IconToSearchBar() {
       onKeyDown={onKeyDown}
       onSubmit={(event) => event.preventDefault()}
     >
-      <div className="search-bar__slider">
-        <button
-          ref={toggle}
-          className="search-bar__toggle"
-          type="button"
-          aria-label="Search"
-          aria-expanded={open}
-          aria-controls={barId}
-          onClick={open ? closeAndReturnFocus : () => setView('open')}
-        >
-          <svg className="search-bar__icon" viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M10.5 4a6.5 6.5 0 1 1 0 13 6.5 6.5 0 0 1 0-13M15.5 15.5 20 20" />
-          </svg>
-        </button>
-      </div>
+      <button
+        ref={toggle}
+        className="search-bar__toggle"
+        type="button"
+        aria-label="Search"
+        aria-expanded={open}
+        aria-controls={barId}
+        onClick={open ? closeAndReturnFocus : () => setView('open')}
+      >
+        <svg className="search-bar__icon" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M10.5 4a6.5 6.5 0 1 1 0 13 6.5 6.5 0 0 1 0-13M15.5 15.5 20 20" />
+        </svg>
+      </button>
       <div id={barId} className="search-bar__bar" inert={!open}>
         <label className="visually-hidden" htmlFor={fieldId}>
           Search the gallery

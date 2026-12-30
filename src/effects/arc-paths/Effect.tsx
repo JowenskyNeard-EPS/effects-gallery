@@ -68,7 +68,7 @@ export function ArcPaths() {
         })}
       </div>
       <MainButton onClick={() => setIsDone(!isDone)}>
-        {isDone ? 'Move back to To do' : 'Move to Done'}
+        Move the shapes
       </MainButton>
       <span className="visually-hidden" role="status">
         {isDone ? '3 items in Done' : '3 items in To do'}

@@ -1,30 +1,18 @@
 .search-bar {
   --height: 3.5rem;
   /* From the edge of the open bar to the edge of the round button in its middle. */
-  --side: calc(50% - var(--height) / 2);
+  --side: calc(50cqi - var(--height) / 2);
   --move: var(--duration-slow) var(--ease-in-out);
 
   position: relative;
+  /* Makes 1cqi a share of this bar, so its parts can measure from its edges. */
+  container-type: inline-size;
   width: min(22rem, 100%);
   height: var(--height);
 }
 
 .search-bar[data-still='true'] {
   --move: 0s;
-}
-
-/* As wide as the bar, so its percentage is a share of the bar. */
-.search-bar__slider {
-  position: absolute;
-  z-index: var(--z-raised);
-  inset: 0;
-  transform: translateX(var(--side));
-  transition: transform var(--move);
-  pointer-events: none;
-}
-
-.search-bar[data-open='true'] .search-bar__slider {
-  transform: none;
 }
 
 .search-bar__toggle,
@@ -38,11 +26,18 @@
 }
 
 .search-bar__toggle {
+  position: absolute;
+  z-index: var(--z-raised);
   width: var(--height);
   height: var(--height);
   background: var(--color-accent);
   color: var(--color-on-accent);
-  pointer-events: auto;
+  transform: translateX(var(--side));
+  transition: transform var(--move);
+}
+
+.search-bar[data-open='true'] .search-bar__toggle {
+  transform: none;
 }
 
 /* Full size from the start. Only the clip opens, in step with the button. */
@@ -61,7 +56,7 @@
 }
 
 .search-bar[data-open='true'] .search-bar__bar {
-  clip-path: inset(0 0% round 999px);
+  clip-path: inset(0 0px round 999px);
 }
 
 /* A second border that moves with the clip, so the open end is always closed off. */
