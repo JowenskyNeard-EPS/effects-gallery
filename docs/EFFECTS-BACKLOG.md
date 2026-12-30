@@ -1,27 +1,10 @@
 # Effects backlog
 
-These 23 effects are ideas for Phase 2. None of them is built. The descriptions come
-from Sky's Effects Gallery document. The tags are a first draft.
+These 18 effects are ideas for the rest of Phase 2. None of them is built. The
+descriptions come from Sky's Effects Gallery document. The tags are a first draft.
 
-## Transitions
-
-| Effect | What it does | Where it applies | Needs |
-| --- | --- | --- | --- |
-| Zoom through | The camera moves into one scene and comes out in the next scene. | Page changes, product tours | GSAP, layered scenes |
-| Liquid transition | A fluid shape flows across the screen and shows the next scene. | Page changes, section breaks | SVG or WebGL |
-
-## Movement
-
-| Effect | What it does | Where it applies | Needs |
-| --- | --- | --- | --- |
-| Motion trail | A moving element leaves faded copies behind it. | Cursors, loaders, drag feedback | Motion or canvas |
-| Liquid motion | Elements stretch and flow as a fluid does. | Menus, tab indicators, blobs | SVG filter |
-
-## Shapes and accents
-
-| Effect | What it does | Where it applies | Needs |
-| --- | --- | --- | --- |
-| Particles | Many small elements move to make a texture or a shape. | Backgrounds, success moments | Canvas |
+The first five Phase 2 effects are built and are in the sidebar: Zoom through, Liquid
+transition, Motion trail, Liquid motion and Particles.
 
 ## Website effects
 

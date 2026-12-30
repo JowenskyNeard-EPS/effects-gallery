@@ -1,0 +1,58 @@
+.liquid-motion {
+  width: min(24rem, 100%);
+}
+
+.liquid-motion__options {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+}
+
+.liquid-motion__option {
+  padding: var(--space-3) var(--space-2);
+  border: 0;
+  border-radius: var(--radius-md);
+  background: transparent;
+  color: var(--color-text-muted);
+  font: inherit;
+  cursor: pointer;
+}
+
+.liquid-motion__option[aria-pressed='true'] {
+  color: var(--color-text);
+}
+
+/* The filter lives here. A zero size keeps the SVG out of the layout. */
+.liquid-motion__defs {
+  position: absolute;
+  width: 0;
+  height: 0;
+}
+
+/* Tall enough that the blur never touches the edge of the filtered area. */
+.liquid-motion__goo {
+  position: relative;
+  height: 2.75rem;
+  margin-block-start: calc(-1 * var(--space-4));
+}
+
+/* One option wide. Motion moves it by its own width to reach the next option. */
+.liquid-motion__blob {
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: 0;
+  width: 25%;
+}
+
+.liquid-motion__blob::before {
+  content: '';
+  position: absolute;
+  inset-block-start: calc(50% - 0.375rem);
+  inset-inline: var(--space-3);
+  height: 0.75rem;
+  border-radius: var(--radius-full);
+  background: var(--color-accent);
+}
+
+.liquid-motion__blob--tail::before {
+  inset-inline: var(--space-4);
+}
