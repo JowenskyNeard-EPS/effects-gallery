@@ -7,7 +7,7 @@
 | `tokens/tokens.source.ts` | The single source of design tokens |
 | `src/tokens/generated/` | CSS and TypeScript built from it. Committed, never edited by hand |
 | `src/effects/<name>/` | One effect: component, styles, stories |
-| `src/lib/` | Code that effects share: the reduced motion hook, generated art, a button |
+| `src/lib/` | Code that effects share: the reduced motion hook, generated art, a button, the dot canvas loop |
 | `src/docs/` | The Storybook pages |
 | `.storybook/` | Storybook setup, the story frame and the docs page layout |
 | `scripts/` | The token generator, the checks and their tests |

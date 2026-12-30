@@ -1,19 +1,18 @@
 # Effects backlog
 
-These 18 effects are ideas for the rest of Phase 2. None of them is built. The
+These 13 effects are ideas for the rest of Phase 2. None of them is built. The
 descriptions come from Sky's Effects Gallery document. The tags are a first draft.
 
-The first five Phase 2 effects are built and are in the sidebar: Zoom through, Liquid
-transition, Motion trail, Liquid motion and Particles.
+Ten Phase 2 effects are built and are in the sidebar. The first batch is Zoom through,
+Liquid transition, Motion trail, Liquid motion and Particles. The second batch is Venom
+button, Heat map, Halftone hover, Before and after hero and Swimming pixel animals.
 
 ## Website effects
 
 | Effect | What it does | Where it applies | Needs |
 | --- | --- | --- | --- |
 | Exploded view | Scrolling breaks a component into labeled parts, then puts it back together. | Product pages, technical explainers | GSAP, separate part images |
-| Before and after hero | You drag a divider across the hero to see a completely different hero. | Landing pages, redesign stories | Keyboard control for the divider |
 | Liquid distortion | As you scroll, the photo ripples and melts into the next section. | Portfolios, editorial pages | WebGL, photos |
-| Venom button | The button grows tendrils that grab your cursor. The page reacts as you move. | Campaign pages, main buttons | Canvas or SVG, a mouse |
 | Spiral gallery | Projects orbit slowly around the headline, not in a grid. | Portfolios, agency home pages | Project images, a pause control |
 | Particle portrait | A photo of a person becomes a cloud of points that move in 3D. | About pages, speaker pages | WebGL, a photo with permission |
 | Image accordion | When you hover on a photo, it opens wide and the others become narrow. | Galleries, category pickers | Photos, keyboard focus support |
@@ -24,7 +23,4 @@ transition, Motion trail, Liquid motion and Particles.
 | Zoom into the screen | Click the screen and you fly in until it becomes the full site. | Portfolios, product intros | GSAP or WebGL, a device image |
 | Galaxy hover reveal | A lens follows your cursor and shows a galaxy inside the head of a statue. | Art sites, campaign pages | Two matched images, a mouse |
 | Sky tear | Your cursor tears the sky like paper and shows a painting behind it. | Art sites, hero sections | Canvas or WebGL, two images |
-| Heat map | Dots heat up where you hover, as in a thermal camera. | Hero backgrounds, data stories | Canvas, a mouse |
 | Video ribbon | A video plays along a ribbon that twists through the page in 3D. | Showreels, brand pages | WebGL, a video |
-| Halftone hover | Each dot is a particle. Your cursor pushes the dots away and they spring back. | Posters, hero images | Canvas, a mouse |
-| Swimming pixel animals | Small pixel animals swim behind the page. | Playful sites, empty states | Canvas, pixel art |

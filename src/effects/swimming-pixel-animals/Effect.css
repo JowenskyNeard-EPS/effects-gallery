@@ -1,0 +1,70 @@
+.pixel-animals {
+  display: grid;
+  gap: var(--space-5);
+  justify-items: center;
+}
+
+/* 24 by 14 rem. At full width every spot keeps the animals inside. On a narrower screen
+   the sea shrinks and cuts off animals near the right edge. */
+.pixel-animals__sea {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 24rem;
+  max-width: 100%;
+  height: 14rem;
+  overflow: hidden;
+  border-radius: var(--radius-lg);
+  background: var(--color-surface-strong);
+}
+
+.pixel-animals__school {
+  position: absolute;
+  inset: 0;
+  z-index: var(--z-base);
+}
+
+/* Motion moves each animal from the top left corner of the sea. */
+.pixel-animals__animal {
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline-start: 0;
+}
+
+.pixel-animals__art {
+  display: block;
+}
+
+/* On the art, not its wrapper, because Motion sets the wrapper's transform. */
+.pixel-animals__art--right {
+  transform: scaleX(-1);
+}
+
+/* The page sits in front, so the animals swim behind it. */
+.pixel-animals__page {
+  position: relative;
+  z-index: var(--z-raised);
+  display: grid;
+  gap: var(--space-1);
+  width: 13rem;
+  padding: var(--space-4);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-bg);
+  box-shadow: var(--shadow-md);
+  text-align: center;
+}
+
+.pixel-animals__title,
+.pixel-animals__text {
+  margin: 0;
+}
+
+.pixel-animals__title {
+  font-family: var(--font-display);
+}
+
+.pixel-animals__text {
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+}

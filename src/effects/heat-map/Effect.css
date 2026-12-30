@@ -1,0 +1,22 @@
+.heat-map {
+  display: grid;
+  gap: var(--space-3);
+  justify-items: center;
+  width: min(100%, 28rem);
+}
+
+/* The box keeps its 7 by 4 shape at every width, so the dots stay round. */
+.heat-map__canvas {
+  width: 100%;
+  aspect-ratio: 7 / 4;
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  /* A sideways finger moves the effect. Up and down still scroll the page. */
+  touch-action: pan-y;
+}
+
+.heat-map__hint {
+  margin: 0;
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+}

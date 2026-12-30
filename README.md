@@ -29,8 +29,8 @@ accessibility check needs the built site and Chromium. You install Chromium only
 
 ## Status
 
-- **Built:** all 27 Phase 1 effects and the first 5 Phase 2 effects.
-- **Later:** the 18 ideas in [the backlog](docs/EFFECTS-BACKLOG.md).
+- **Built:** all 27 Phase 1 effects and the first 10 Phase 2 effects.
+- **Later:** the 13 ideas in [the backlog](docs/EFFECTS-BACKLOG.md).
 
 ## Read more
 
