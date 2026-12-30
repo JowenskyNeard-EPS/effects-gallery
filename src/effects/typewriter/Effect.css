@@ -1,5 +1,6 @@
 .typewriter {
   max-width: 24ch;
+  overflow-wrap: anywhere;
   margin: 0;
   font-family: var(--font-display);
   font-size: var(--text-xl);

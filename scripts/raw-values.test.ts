@@ -8,6 +8,14 @@ test('finds each kind of raw color in CSS', () => {
   assert.deepEqual(findRawValuesInCss('.a { border: 1px solid red; }'), ['red']);
   assert.deepEqual(findRawValuesInCss('.a { color: var(--blue-600); }'), ['blue-600']);
   assert.deepEqual(findRawValuesInCss('.a { color: tomato }'), ['tomato']);
+  assert.deepEqual(findRawValuesInCss('.a { color: CanvasText; }'), ['CanvasText']);
+  assert.deepEqual(findRawValuesInCss('.a { color: device-cmyk(0 0 0 0); }'), [
+    'device-cmyk(',
+  ]);
+  assert.deepEqual(
+    findRawValuesInCss('.a { background: url("data:image/svg+xml;utf8,<svg/>"); }'),
+    ['url("data:'],
+  );
 });
 
 test('accepts tokens, keywords, comments and selectors', () => {
