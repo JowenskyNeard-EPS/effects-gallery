@@ -22,7 +22,11 @@ Create `src/effects/<name>/` with these three files. Copy `count-up` to start.
 - Play on mount, because Replay mounts the effect again. An effect that people trigger
   plays one short demo first.
 - Stop moving within 5 seconds unless the reader is using the effect.
-- Use `SceneArt` from `src/lib` in place of photos, and `MainButton` for a main button.
+- Use `SceneArt` from `src/lib` for generated art, or a photo or video from `src/media/`.
+  Use `MainButton` for a main button.
+- A new photo or video needs a line in `src/media/CREDITS.md` with its source and
+  license. Strip location data, remove sound from video, and keep photos under 150 KB
+  and video under 500 KB. No WebGL or 3D without Sky's approval.
 - Stop animations, timers and listeners when the component unmounts.
 
 ## 3. Respect the reader

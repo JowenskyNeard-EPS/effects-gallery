@@ -38,4 +38,7 @@
 - Respect `prefers-reduced-motion` with a still frame. Never block the keyboard or
   shift layout.
 - Impact shake, Burst and Glitch flash at most 3 times per second.
-- Image stand-ins are generated shapes or gradients. No photos, video or 3D.
+- Photos and video are allowed. Use only files Sky provides or files whose license
+  allows a public repo and site. List each file's source and license in
+  `src/media/CREDITS.md`, strip location data, and keep files small.
+- No WebGL or 3D. Ask Sky before building an effect that needs them.

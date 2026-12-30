@@ -1,0 +1,92 @@
+.exploded-view {
+  width: min(36rem, 100%);
+  height: 20rem;
+  overflow: hidden auto;
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-md);
+}
+
+.exploded-view:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 2px;
+}
+
+.exploded-view__track {
+  height: 60rem;
+}
+
+/* It stays in place while the track scrolls, so only the timeline moves the parts. */
+.exploded-view__view {
+  position: sticky;
+  inset-block-start: 0;
+  display: grid;
+  place-items: center;
+  height: 20rem;
+}
+
+.exploded-view__drawing {
+  width: 100%;
+  height: 100%;
+}
+
+.exploded-view__side {
+  fill: var(--color-border-strong);
+}
+
+.exploded-view__face {
+  stroke: var(--color-bg);
+  stroke-width: 1.5;
+}
+
+.exploded-view__part--glass .exploded-view__face {
+  fill: var(--color-shape-1);
+  fill-opacity: 0.35;
+  stroke: var(--color-shape-1);
+}
+
+.exploded-view__part--glass .exploded-view__side {
+  fill-opacity: 0.35;
+}
+
+.exploded-view__part--display .exploded-view__face {
+  fill: var(--color-shape-4);
+}
+
+.exploded-view__part--frame .exploded-view__face {
+  fill: var(--color-text-muted);
+}
+
+.exploded-view__part--battery .exploded-view__face {
+  fill: var(--color-shape-5);
+}
+
+.exploded-view__part--back .exploded-view__face {
+  fill: var(--color-shape-6);
+}
+
+/* Hidden while the phone is together. The timeline fades the labels in. */
+.exploded-view__label {
+  opacity: 0;
+}
+
+.exploded-view__label line {
+  stroke: var(--color-text-muted);
+  stroke-width: 1;
+}
+
+.exploded-view__label text {
+  fill: var(--color-text);
+  font-family: var(--font-display);
+  font-size: 13px;
+}
+
+.exploded-view__hint {
+  position: absolute;
+  inset-block-start: var(--space-4);
+  inset-inline-start: var(--space-4);
+  padding: var(--space-1) var(--space-3);
+  border-radius: var(--radius-sm);
+  background: var(--color-bg);
+  font-family: var(--font-display);
+}
