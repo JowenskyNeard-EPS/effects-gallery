@@ -44,9 +44,12 @@ const band = (top: number, bottom: number, phase: number) =>
  */
 const RISE = [band(112, 114, 1), band(-12, 114, -1), band(-12, 114, 1), band(-14, -12, -1)];
 
-const SWEEP = 1.6;
-/** Between 45% and 55% the liquid covers the whole frame, so the scene can change unseen. */
-const TIMES = [0, 0.45, 0.55, 1];
+const SWEEP = duration.long;
+/**
+ * Between 40% and 60% a layer covers the whole frame. With the lag, both layers cover it
+ * from about 0.71 to 0.89 seconds, so the change at 0.8 seconds stays hidden.
+ */
+const TIMES = [0, 0.4, 0.6, 1];
 const LAYERS = ['back', 'front'] as const;
 const LAYER_LAG = 0.12;
 

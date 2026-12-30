@@ -11,7 +11,7 @@ const meta = {
       appliesTo: ['Menus', 'Tab indicators', 'Blobs'],
       needs: ['Motion', 'SVG filter'],
       notes:
-        'Two shapes move with different springs, and an SVG filter joins them into one, so the line stretches and pulls back. Text stays outside the filter so it stays sharp.',
+        'Three shapes move with different springs, and an SVG filter joins them into one, so the line stretches and pulls back. Text stays outside the filter so it stays sharp.',
     } satisfies EffectInfo,
   },
 } satisfies Meta<typeof LiquidMotion>;
