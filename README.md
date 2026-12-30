@@ -4,6 +4,8 @@ A Storybook site that collects motion and visual effects for the web. Each effec
 live demo, a reduced-motion version, and short notes on where it applies and what it
 needs.
 
+Live site: [sky-effects-gallery.vercel.app](https://sky-effects-gallery.vercel.app)
+
 ## Start
 
 You need Node 24.2 or newer.
