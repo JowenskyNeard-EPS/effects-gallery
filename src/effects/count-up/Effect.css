@@ -1,0 +1,16 @@
+.count-up {
+  display: grid;
+  justify-items: center;
+  margin: 0;
+}
+
+.count-up__number {
+  font-family: var(--font-display);
+  font-size: var(--text-3xl);
+  line-height: var(--leading-tight);
+  white-space: pre;
+}
+
+.count-up__label {
+  color: var(--color-text-muted);
+}

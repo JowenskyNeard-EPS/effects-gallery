@@ -1,0 +1,17 @@
+.typewriter {
+  max-width: 24ch;
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: var(--text-xl);
+  line-height: var(--leading-body);
+}
+
+/* The caret. The negative margin cancels its width, so the text does not move. */
+.typewriter__typed {
+  margin-inline-end: -2px;
+  border-inline-end: 2px solid var(--color-accent);
+}
+
+.typewriter__rest {
+  visibility: hidden;
+}
