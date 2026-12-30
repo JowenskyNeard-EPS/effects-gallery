@@ -1,0 +1,60 @@
+.pop-in {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--space-5) var(--space-6);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+@media (width >= 40rem) {
+  .pop-in {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+.pop-in__app {
+  display: grid;
+  gap: var(--space-2);
+  justify-items: center;
+  font-family: var(--font-display);
+}
+
+.pop-in__icon {
+  display: grid;
+  place-items: center;
+  width: 7rem;
+  aspect-ratio: 1;
+  border: 1px solid var(--color-border);
+  border-radius: 1.75rem;
+  background: var(--color-surface);
+  box-shadow: var(--shadow-md);
+}
+
+.pop-in__shape {
+  width: 3rem;
+  aspect-ratio: 1;
+}
+
+.pop-in__shape--circle {
+  border-radius: 50%;
+  background: var(--color-shape-6);
+}
+
+.pop-in__shape--drop {
+  border-radius: 50% 50% 0 50%;
+  background: var(--color-shape-1);
+  rotate: 45deg;
+}
+
+.pop-in__shape--diamond {
+  border-radius: var(--radius-md);
+  background: var(--color-shape-2);
+  rotate: 45deg;
+  scale: 0.85;
+}
+
+.pop-in__shape--square {
+  border-radius: var(--radius-md);
+  background: var(--color-shape-3);
+}

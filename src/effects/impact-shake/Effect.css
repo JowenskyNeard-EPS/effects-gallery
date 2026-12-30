@@ -1,0 +1,56 @@
+.impact {
+  position: relative;
+  overflow: hidden;
+  width: min(28rem, 100%);
+  height: 17rem;
+  border: 2px solid var(--color-border-strong);
+  border-radius: var(--radius-lg);
+  background: linear-gradient(var(--color-surface) 0 13rem, var(--color-surface-strong) 13rem);
+}
+
+.impact__block {
+  position: absolute;
+  inset-block-start: 7rem;
+  inset-inline-start: calc(50% - 3rem);
+  width: 6rem;
+  height: 6rem;
+  border-radius: var(--radius-sm);
+  background: var(--color-shape-2);
+}
+
+.impact__ball,
+.impact__box {
+  position: absolute;
+  inset-block-start: 11rem;
+  width: 2rem;
+  height: 2rem;
+}
+
+.impact__ball {
+  inset-inline-start: 12%;
+  border-radius: 50%;
+  background: var(--color-shape-3);
+}
+
+.impact__box {
+  inset-inline-end: 12%;
+  border-radius: var(--radius-sm);
+  background: var(--color-shape-1);
+}
+
+.impact__dust {
+  position: absolute;
+  inset-block-start: 11.75rem;
+  width: 2.5rem;
+  height: 1.25rem;
+  border-radius: var(--radius-full);
+  background: var(--color-border-strong);
+}
+
+.impact__dust--left {
+  inset-inline-start: calc(50% - 4rem);
+}
+
+.impact__dust--right {
+  inset-inline-start: calc(50% + 1.5rem);
+}
