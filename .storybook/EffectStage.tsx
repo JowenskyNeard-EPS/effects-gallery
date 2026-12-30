@@ -1,4 +1,4 @@
-import { Fragment, useLayoutEffect, useRef, useState, type MouseEvent, type ReactNode } from 'react';
+import { Fragment, useEffect, useLayoutEffect, useRef, useState, type MouseEvent, type ReactNode } from 'react';
 import { ReducedMotionContext } from '../src/lib/useReducedMotion';
 
 interface EffectStageProps {
@@ -17,11 +17,16 @@ const MIN_REPLAY_GAP_MS = 400;
 /** Frames every story and gives it a Replay button. */
 export function EffectStage({ theme, reducedMotion, children }: EffectStageProps) {
   const [run, setRun] = useState(0);
-  const lastStart = useRef(-MIN_REPLAY_GAP_MS);
+  const lastStart = useRef(0);
 
   useLayoutEffect(() => {
     document.documentElement.dataset.theme = theme;
   }, [theme]);
+
+  useEffect(() => {
+    // The play on mount counts toward the gap too.
+    lastStart.current = performance.now();
+  }, []);
 
   function replay(event: MouseEvent) {
     if (event.timeStamp - lastStart.current < MIN_REPLAY_GAP_MS) return;
