@@ -7,6 +7,8 @@
   margin: 0;
   padding: 0;
   list-style: none;
+  /* Lets the caption measure the row with cqw units. */
+  container-type: inline-size;
 }
 
 /* Motion grows the open item. A zero basis makes the shares exact. */
@@ -40,12 +42,15 @@
   object-fit: cover;
 }
 
-/* A fixed width, so the text does not wrap again while its photo opens. */
+/*
+ * A width that does not follow the photo, so the text does not wrap again while it opens.
+ * The open photo is about 55% of the row, so on a narrow row the caption still fits.
+ */
 .image-accordion__caption {
   position: absolute;
   inset-block-end: var(--space-3);
   inset-inline-start: var(--space-3);
-  width: 14rem;
+  width: min(14rem, calc(55cqw - 2.5rem));
   padding: var(--space-1) var(--space-2);
   border-radius: var(--radius-sm);
   background: var(--color-bg);

@@ -38,7 +38,7 @@ export function ImageAccordion() {
     <ul className="image-accordion" aria-label="Photo gallery">
       {ITEMS.map((photo, index) => (
         <motion.li
-          key={photo.title}
+          key={photo.src}
           className="image-accordion__item"
           initial={false}
           animate={{ flexGrow: index === open ? OPEN_GROW : 1 }}

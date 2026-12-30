@@ -23,6 +23,7 @@ interface Particle {
 const SPAWN_SECONDS = 2;
 const PER_SECOND: Record<Season, number> = { spring: 16, summer: 18, autumn: 14, winter: 50 };
 const BLOOM_SECONDS = 0.9;
+const SEEDS: Record<Season, number> = { spring: 11, summer: 23, autumn: 37, winter: 51 };
 const GLOW_SECONDS = 1.6;
 
 /** A small seeded random, so the still frame is the same on every visit. */
@@ -63,7 +64,7 @@ export interface SeasonScene {
 
 /** A playing scene. With `still` set, it holds one frame from the middle of the season. */
 export function createScene(season: Season, still: boolean): SeasonScene {
-  const rand = random(season.length * 97 + 13);
+  const rand = random(SEEDS[season]);
   const particles: Particle[] = [];
   let time = 0;
   let spawned = 0;

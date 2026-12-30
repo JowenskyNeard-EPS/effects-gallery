@@ -73,8 +73,9 @@ export function SkyTear() {
       const x = point.x * width;
       const y = point.y * height;
       const radius = TEAR * (0.8 + 0.4 * Math.abs(Math.sin(index * 3.7)));
-      // The white edge first, then the hole inside it.
-      context.globalCompositeOperation = 'source-over';
+      // The white edge first, then the hole inside it. The edge only lands on sky that is
+      // still there, so it never films over a hole that is already torn.
+      context.globalCompositeOperation = 'source-atop';
       context.fillStyle = edgeColor;
       blob(context, x, y, radius + EDGE, index);
       context.globalCompositeOperation = 'destination-out';
@@ -126,6 +127,11 @@ export function SkyTear() {
       points.current.push(point);
       tearAt(point, points.current.length - 1);
     };
+    /** Starts a tear here, not joined to the last one. */
+    const startAt = (point: Point) => {
+      points.current.push(point);
+      tearAt(point, points.current.length - 1);
+    };
 
     let demo: ReturnType<typeof animate> | undefined;
     mend.current = () => {
@@ -143,7 +149,7 @@ export function SkyTear() {
       // A mouse tears while it hovers. A finger or pen tears while it presses.
       if (event.pointerType !== 'mouse' && event.buttons === 0) return;
       demo?.stop();
-      if (!joined) points.current.push(point);
+      if (!joined) startAt(point);
       joined = true;
       addPoint(point);
       keyPoint = point;
@@ -155,7 +161,7 @@ export function SkyTear() {
       // The arrows would also scroll the page.
       event.preventDefault();
       demo?.stop();
-      if (!joined) addPoint(keyPoint);
+      if (!joined) startAt(keyPoint);
       joined = true;
       keyPoint = { x: clamp(keyPoint.x + move[0] * KEY_STEP), y: clamp(keyPoint.y + move[1] * KEY_STEP) };
       addPoint(keyPoint);
@@ -179,7 +185,7 @@ export function SkyTear() {
       for (let i = 0; i <= 120; i++) points.current.push(demoPoint(i / 120));
       drawAll();
     } else {
-      points.current.push(DEMO_PATH[0]!);
+      startAt(DEMO_PATH[0]!);
       demo = animate(0, 1, {
         duration: duration.long,
         delay: duration.slow,

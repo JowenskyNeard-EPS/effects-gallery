@@ -11,7 +11,7 @@ const meta = {
       appliesTo: ['Portfolios', 'Product intros'],
       needs: ['Motion', 'A device image'],
       notes:
-        "The laptop is drawn in CSS, and its screen has the same shape as the frame, so at full size the site fills it exactly. On mount it flies in and back out once. Back to the desk returns, and focus follows only when you clicked. The photo on the site is Sky's.",
+        "The laptop is drawn in CSS, and its screen has the same shape as the frame, so at full size the site fills it. On mount it flies in and back out once, and any use of the effect stops that. Back to the desk returns. Focus moves with your own choice only, never with the demo. The photo on the site is Sky's.",
     } satisfies EffectInfo,
   },
 } satisfies Meta<typeof ZoomIntoTheScreen>;

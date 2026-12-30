@@ -56,7 +56,7 @@ export function SpiralGallery() {
         <h2 className="spiral-gallery__headline">Selected work</h2>
         <ul className="spiral-gallery__orbit" aria-label="Projects">
           {PHOTOS.map((photo, index) => (
-            <OrbitCard key={photo.title} photo={photo} index={index} turn={turn} />
+            <OrbitCard key={photo.src} photo={photo} index={index} turn={turn} />
           ))}
         </ul>
       </div>
@@ -64,7 +64,6 @@ export function SpiralGallery() {
         <button
           type="button"
           className="spiral-gallery__toggle"
-          aria-pressed={playing}
           onClick={() => setPlaying(!playing)}
         >
           {playing ? 'Pause' : 'Play'}

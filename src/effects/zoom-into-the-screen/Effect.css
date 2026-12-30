@@ -23,25 +23,34 @@
   width: 60%;
 }
 
-/* The screen has the frame's shape, so at full size it fills the frame exactly. */
+/*
+ * The screen has the frame's shape, so at full size the site fills the frame. The bezel is
+ * a shadow outside the box, so it leaves the frame when the desk zooms in.
+ */
 .zoom-screen__screen {
-  display: block;
+  position: relative;
   width: 100%;
   aspect-ratio: 36 / 22;
-  padding: 0;
   overflow: hidden;
-  border: 0.35rem solid var(--color-text);
-  border-radius: var(--radius-md) var(--radius-md) 0 0;
+  border-radius: var(--radius-sm) var(--radius-sm) 0 0;
   background: var(--color-bg);
   color: var(--color-text);
-  font: inherit;
-  text-align: start;
+  box-shadow: 0 0 0 0.35rem var(--color-text);
+}
+
+/* A clear button over the whole screen, so a click anywhere on it zooms in. */
+.zoom-screen__open {
+  position: absolute;
+  inset: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
   cursor: zoom-in;
 }
 
-.zoom-screen__screen:focus-visible {
+.zoom-screen__open:focus-visible {
   outline: 2px solid var(--color-focus);
-  outline-offset: 3px;
+  outline-offset: 0.55rem;
 }
 
 .zoom-screen__site {
@@ -73,6 +82,7 @@
 }
 
 .zoom-screen__title {
+  margin: 0;
   font-family: var(--font-display);
   font-size: 0.8rem;
   line-height: var(--leading-tight);

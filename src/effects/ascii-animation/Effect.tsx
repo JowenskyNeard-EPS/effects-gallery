@@ -36,18 +36,21 @@ export function AsciiAnimation() {
     sampler.canvas.height = ROWS;
 
     let colors = readColors(canvas);
-    /** The last frame's brightness per character, so a theme change can draw it again. */
-    let light = new Float32Array(COLS * ROWS);
+    /** The last frame's brightness per character, so a theme change can draw it again. Empty until the clip has a frame. */
+    let light: Float32Array | null = null;
     let lastTime = -1;
     let mounted = true;
 
     const sample = () => {
+      // Before the clip has a frame, drawImage draws nothing and every pixel reads as black.
+      if (video.readyState < 2) return;
       sampler.drawImage(video, 0, 0, COLS, ROWS);
       const { data } = sampler.getImageData(0, 0, COLS, ROWS);
-      light = new Float32Array(COLS * ROWS);
-      for (let i = 0; i < light.length; i++) {
-        light[i] = (0.2126 * data[i * 4]! + 0.7152 * data[i * 4 + 1]! + 0.0722 * data[i * 4 + 2]!) / 255;
+      const next = new Float32Array(COLS * ROWS);
+      for (let i = 0; i < next.length; i++) {
+        next[i] = (0.2126 * data[i * 4]! + 0.7152 * data[i * 4 + 1]! + 0.0722 * data[i * 4 + 2]!) / 255;
       }
+      light = next;
     };
 
     const draw = () => {
@@ -61,6 +64,7 @@ export function AsciiAnimation() {
       context.setTransform(ratio, 0, 0, ratio, 0, 0);
       context.fillStyle = colors.paper;
       context.fillRect(0, 0, width, height);
+      if (!light) return;
       const cellW = width / COLS;
       const cellH = height / ROWS;
       context.fillStyle = colors.ink;
@@ -79,7 +83,7 @@ export function AsciiAnimation() {
     };
 
     const tick = () => {
-      if (video.currentTime === lastTime) return;
+      if (video.readyState < 2 || video.currentTime === lastTime) return;
       lastTime = video.currentTime;
       sample();
       draw();
