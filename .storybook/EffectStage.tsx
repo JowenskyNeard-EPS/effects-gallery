@@ -1,5 +1,5 @@
 import { Fragment, useEffect, useLayoutEffect, useRef, useState, type MouseEvent, type ReactNode } from 'react';
-import { ReducedMotionContext } from '../src/lib/useReducedMotion';
+import { ReducedMotionContext, useReducedMotion } from '../src/lib/useReducedMotion';
 
 interface EffectStageProps {
   theme: string;
@@ -17,6 +17,8 @@ const MIN_REPLAY_GAP_MS = 400;
 /** Frames every story and gives it a Replay button. */
 export function EffectStage({ theme, reducedMotion, children }: EffectStageProps) {
   const [run, setRun] = useState(0);
+  const systemReducedMotion = useReducedMotion();
+  const still = reducedMotion ?? systemReducedMotion;
   const lastStart = useRef(0);
 
   useLayoutEffect(() => {
@@ -42,8 +44,9 @@ export function EffectStage({ theme, reducedMotion, children }: EffectStageProps
           // The effect's own buttons can start it too, so they count toward the same gap.
           onClickCapture={(event) => (lastStart.current = event.timeStamp)}
         >
-          {/* A new key remounts the effect, so it starts again from its first frame. */}
-          <Fragment key={run}>{children}</Fragment>
+          {/* A new key remounts the effect, so it starts again from its first frame. A
+              change to reduced motion does this too, which stops an effect mid-play. */}
+          <Fragment key={`${run}-${still}`}>{children}</Fragment>
         </div>
         <button className="stage__replay" type="button" onClick={replay}>
           Replay

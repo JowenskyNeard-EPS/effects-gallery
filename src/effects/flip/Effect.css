@@ -49,6 +49,13 @@
   font-size: var(--text-lg);
 }
 
+/* The card is too narrow for the larger text on the smallest phones. */
+@media (width < 23rem) {
+  .flip__message {
+    font-size: var(--text-md);
+  }
+}
+
 .flip__caption {
   padding: var(--space-3) var(--space-4);
   font-family: var(--font-display);

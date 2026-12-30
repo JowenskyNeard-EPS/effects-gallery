@@ -9,13 +9,14 @@ export function IconToSearchBar() {
   const open = view !== 'closed';
   const toggle = useRef<HTMLButtonElement>(null);
   const field = useRef<HTMLInputElement>(null);
+  const demoTimer = useRef<ReturnType<typeof setTimeout>>(undefined);
   const fieldId = useId();
   const barId = useId();
 
   useEffect(() => {
     if (reducedMotion) return;
-    const timer = setTimeout(() => setView((current) => (current === 'closed' ? 'demo' : current)), 500);
-    return () => clearTimeout(timer);
+    demoTimer.current = setTimeout(() => setView('demo'), 500);
+    return () => clearTimeout(demoTimer.current);
   }, [reducedMotion]);
 
   useEffect(() => {
@@ -23,6 +24,11 @@ export function IconToSearchBar() {
     if (view === 'open') field.current?.focus();
   }, [view]);
 
+  const openForUser = () => {
+    // The demo must not undo what the user just chose.
+    clearTimeout(demoTimer.current);
+    setView('open');
+  };
   const closeAndReturnFocus = () => {
     setView('closed');
     toggle.current?.focus();
@@ -46,7 +52,7 @@ export function IconToSearchBar() {
         aria-label="Search"
         aria-expanded={open}
         aria-controls={barId}
-        onClick={open ? closeAndReturnFocus : () => setView('open')}
+        onClick={open ? closeAndReturnFocus : openForUser}
       >
         <svg className="search-bar__icon" viewBox="0 0 24 24" aria-hidden="true">
           <path d="M10.5 4a6.5 6.5 0 1 1 0 13 6.5 6.5 0 0 1 0-13M15.5 15.5 20 20" />
