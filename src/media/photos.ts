@@ -11,7 +11,7 @@ export interface Photo {
   alt: string;
 }
 
-/** Sky's photos that more than one gallery effect shows. Credits are in CREDITS.md. */
+/** Sky's photos for the gallery effects. Credits are in CREDITS.md. */
 export const PHOTOS: Photo[] = [
   { src: tvWall, alt: 'A wall of old TV sets, each showing an eye' },
   { src: grassField, alt: 'A person in a red scarf in a field of tall grass' },

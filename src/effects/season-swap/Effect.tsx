@@ -7,11 +7,12 @@ import { duration, easing } from '../../tokens/generated/tokens';
 import { createScene, type ParticleColor, type Season } from './seasons';
 import './Effect.css';
 
+/** Every filter lists the same functions in the same order, so the browser can fade between them. */
 const SEASONS: { id: Season; label: string; filter: string; alt: string }[] = [
-  { id: 'spring', label: 'Spring', filter: 'saturate(1.1) brightness(1.04)', alt: 'flowers open on the grass' },
-  { id: 'summer', label: 'Summer', filter: 'saturate(1.3) brightness(1.06)', alt: 'warm light rises from the grass' },
-  { id: 'autumn', label: 'Autumn', filter: 'sepia(0.35) hue-rotate(-20deg) saturate(1.3)', alt: 'orange and yellow leaves blow past' },
-  { id: 'winter', label: 'Winter', filter: 'grayscale(0.65) brightness(1.08) contrast(0.9)', alt: 'snow falls over the hill' },
+  { id: 'spring', label: 'Spring', filter: 'sepia(0) hue-rotate(0deg) saturate(1.1) brightness(1.04) contrast(1) grayscale(0)', alt: 'flowers open on the grass' },
+  { id: 'summer', label: 'Summer', filter: 'sepia(0) hue-rotate(0deg) saturate(1.3) brightness(1.06) contrast(1) grayscale(0)', alt: 'warm light rises from the grass' },
+  { id: 'autumn', label: 'Autumn', filter: 'sepia(0.35) hue-rotate(-20deg) saturate(1.3) brightness(1) contrast(1) grayscale(0)', alt: 'orange and yellow leaves blow past' },
+  { id: 'winter', label: 'Winter', filter: 'sepia(0) hue-rotate(0deg) saturate(1) brightness(1.08) contrast(0.9) grayscale(0.65)', alt: 'snow falls over the hill' },
 ];
 const START: Season = 'winter';
 const COLORS: ParticleColor[] = ['sheen', 'shape-2', 'shape-3', 'shape-6'];

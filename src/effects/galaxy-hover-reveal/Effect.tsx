@@ -7,7 +7,7 @@ import './Effect.css';
 
 /** The statue's head, as fractions of the photo. The galaxy only shows inside it. */
 const HEAD = { x: 0.24, y: 0.24 };
-/** The demo lens starts on the statue's knee, then moves up to the head. */
+/** The demo lens starts on the statue's hip, then moves up to the head. */
 const DEMO_START = { x: 0.62, y: 0.62 };
 const KEY_STEP = 0.05;
 const KEY_MOVES: Record<string, [number, number]> = {

@@ -9,7 +9,7 @@ stripped, and the video has no sound.
 | File | Used in | Source | License |
 | --- | --- | --- | --- |
 | `tv-wall.webp` | Image accordion, Spiral gallery | Photo by Sky (Jowensky Neard) | Sky's own, used with his permission |
-| `grass-field.webp` | Image accordion, Spiral gallery | Photo by Sky (Jowensky Neard) | Sky's own, used with his permission |
+| `grass-field.webp` | Image accordion, Spiral gallery, Zoom into the screen | Photo by Sky (Jowensky Neard) | Sky's own, used with his permission |
 | `dancers.webp` | Image accordion, Spiral gallery, Sky tear | Photo by Sky (Jowensky Neard) | Sky's own, used with his permission |
 | `willow.webp` | Image accordion, Spiral gallery | Photo by Sky (Jowensky Neard) | Sky's own, used with his permission |
 | `running-dog.webp` | Image accordion, Spiral gallery | Photo by Sky (Jowensky Neard) | Sky's own, used with his permission |
@@ -19,4 +19,5 @@ stripped, and the video has no sound.
 | `sky.webp` | Sky tear | Photo by Sky (Jowensky Neard), top part only | Sky's own, used with his permission |
 | `creek.mp4` | ASCII animation | Video by Sky (Jowensky Neard), 5 seconds of a longer clip | Sky's own, used with his permission |
 
-Sky sent these files on Dec 30, 2026 and confirmed that they are his own.
+Sky sent these files on Dec 30, 2026 and confirmed that they are his own. All rights
+are reserved by Sky. A code license added to the repo later does not cover them.

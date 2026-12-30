@@ -216,7 +216,7 @@ export function SkyTear() {
           ref={canvasRef}
           className="sky-tear__sky"
           role="img"
-          aria-label="A blue sky, torn open to show a picture of two people dancing in front of a white house"
+          aria-label="A blue sky that tears where you point. Behind it is a picture of two people dancing in front of a white house."
           aria-describedby={hintId}
           tabIndex={0}
         />

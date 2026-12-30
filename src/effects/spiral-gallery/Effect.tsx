@@ -7,7 +7,7 @@ import './Effect.css';
 
 /** The orbit, as a percentage of the frame's width and height from its center. */
 const RADIUS_X = 38;
-const RADIUS_Y = 32;
+const RADIUS_Y = 30;
 /** One full orbit while playing, in seconds. Slow, so the photos stay easy to look at. */
 const TURN_SECONDS = 40;
 /** On mount the photos move an eighth of a turn, then stop. */
@@ -18,9 +18,9 @@ function OrbitCard({ photo, index, turn }: { photo: Photo; index: number; turn: 
   const angle = useTransform(turn, (value) => (value + index / PHOTOS.length) * Math.PI * 2);
   const left = useTransform(angle, (a) => `${50 + Math.cos(a) * RADIUS_X}%`);
   const top = useTransform(angle, (a) => `${50 + Math.sin(a) * RADIUS_Y}%`);
-  // Photos low on the orbit are near the reader: larger, and in front of the headline.
+  // Photos low on the orbit are near the reader, so they are larger and cover the far ones.
   const scale = useTransform(angle, (a) => 0.8 + 0.2 * Math.sin(a));
-  const zIndex = useTransform(angle, (a) => (Math.sin(a) > 0 ? 2 : 0));
+  const zIndex = useTransform(angle, (a) => (Math.sin(a) > 0 ? 2 : 1));
 
   return (
     <motion.li className="spiral-gallery__card" style={{ left, top, scale, zIndex, x: '-50%', y: '-50%' }}>

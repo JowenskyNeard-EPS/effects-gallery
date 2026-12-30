@@ -44,9 +44,9 @@ function create(season: Season, rand: () => number, age: number): Particle {
       return { ...base, x: 1.05, y: rand() * 0.7, speedX: -(0.45 + rand() * 0.25), speedY: 0.05 + rand() * 0.1, size: 5 + rand() * 3, turn: (rand() - 0.5) * 8, color: rand() > 0.5 ? 'shape-6' : 'shape-3' };
     case 'spring':
       // Flowers open on the grass in the lower part of the photo.
-      return { ...base, x: 0.05 + rand() * 0.9, y: 0.76 + rand() * 0.2, size: 3 + rand() * 2.5, color: 'shape-2' };
+      return { ...base, x: 0.05 + rand() * 0.9, y: 0.86 + rand() * 0.11, size: 3 + rand() * 2.5, color: 'shape-2' };
     case 'summer':
-      return { ...base, x: rand(), y: 0.55 + rand() * 0.4, speedX: (rand() - 0.5) * 0.03, speedY: -(0.04 + rand() * 0.04), size: 1.5 + rand() * 1.5, color: 'shape-3' };
+      return { ...base, x: rand(), y: 0.82 + rand() * 0.15, speedX: (rand() - 0.5) * 0.03, speedY: -(0.04 + rand() * 0.04), size: 1.5 + rand() * 1.5, color: 'shape-3' };
   }
 }
 

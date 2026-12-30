@@ -11,7 +11,7 @@ const meta = {
       appliesTo: ['Portfolios', 'Agency home pages'],
       needs: ['Motion', 'Project images', 'A pause control'],
       notes:
-        'It moves a short way on mount and stops. Play starts a slow orbit that runs until you press Pause, so endless motion only happens when the reader asks for it. Photos low on the orbit are larger and pass in front of the headline. The photos are by Sky.',
+        'It moves a short way on mount and stops. Play starts a slow orbit that runs until you press Pause, so endless motion only happens when the reader asks for it. Photos low on the orbit are larger, and the headline always stays on top. The photos are by Sky.',
     } satisfies EffectInfo,
   },
 } satisfies Meta<typeof SpiralGallery>;

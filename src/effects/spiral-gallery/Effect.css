@@ -15,12 +15,12 @@
   background: var(--color-surface);
 }
 
-/* Its own background keeps it readable while photos pass behind it. */
+/* Above every photo, with its own background, so the headline is always readable. */
 .spiral-gallery__headline {
   position: absolute;
   inset-block-start: 50%;
   inset-inline-start: 50%;
-  z-index: 1;
+  z-index: 3;
   margin: 0;
   padding: var(--space-2) var(--space-4);
   border-radius: var(--radius-md);
