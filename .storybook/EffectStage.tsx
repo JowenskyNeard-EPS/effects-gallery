@@ -26,9 +26,9 @@ export function EffectStage({ theme, reducedMotion, children }: EffectStageProps
   }, [theme]);
 
   useEffect(() => {
-    // The play on mount counts toward the gap too.
+    // A play on mount, or after reduced motion changes, counts toward the gap too.
     lastStart.current = performance.now();
-  }, []);
+  }, [still]);
 
   function replay(event: MouseEvent) {
     if (event.timeStamp - lastStart.current < MIN_REPLAY_GAP_MS) return;
