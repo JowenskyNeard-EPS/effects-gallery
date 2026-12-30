@@ -17,22 +17,26 @@ const MIN_REPLAY_GAP_MS = 400;
 /** Frames every story and gives it a Replay button. */
 export function EffectStage({ theme, reducedMotion, children }: EffectStageProps) {
   const [run, setRun] = useState(0);
-  const lastReplay = useRef(-MIN_REPLAY_GAP_MS);
+  const lastStart = useRef(-MIN_REPLAY_GAP_MS);
 
   useLayoutEffect(() => {
     document.documentElement.dataset.theme = theme;
   }, [theme]);
 
   function replay(event: MouseEvent) {
-    if (event.timeStamp - lastReplay.current < MIN_REPLAY_GAP_MS) return;
-    lastReplay.current = event.timeStamp;
+    if (event.timeStamp - lastStart.current < MIN_REPLAY_GAP_MS) return;
+    lastStart.current = event.timeStamp;
     setRun(run + 1);
   }
 
   return (
     <ReducedMotionContext value={reducedMotion}>
       <div className="stage">
-        <div className="stage__canvas">
+        <div
+          className="stage__canvas"
+          // The effect's own buttons can start it too, so they count toward the same gap.
+          onClickCapture={(event) => (lastStart.current = event.timeStamp)}
+        >
           {/* A new key remounts the effect, so it starts again from its first frame. */}
           <Fragment key={run}>{children}</Fragment>
         </div>

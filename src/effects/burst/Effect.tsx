@@ -4,8 +4,9 @@ import { useReducedMotion } from '../../lib/useReducedMotion';
 import { duration, easing } from '../../tokens/generated/tokens';
 import './Effect.css';
 
-// Bursts start at least 400 ms apart, so there are never more than 3 in one second.
-const MIN_GAP_MS = 400;
+// The star turns on and off at most 5 times per second. That is fewer than 3 flashes,
+// and bursts, which start only when it turns on, stay at least 400 ms apart.
+const MIN_GAP_MS = 200;
 
 // Long lines and small dots take turns around the circle.
 const PIECES = Array.from({ length: 16 }, (_, index) => ({
@@ -19,18 +20,18 @@ export function Burst() {
   const reducedMotion = useReducedMotion();
   const [isFavorite, setIsFavorite] = useState(true);
   const [burstCount, setBurstCount] = useState(1);
-  const lastBurst = useRef(0);
+  const lastToggle = useRef(0);
 
   useEffect(() => {
     // The burst on mount counts toward the limit too.
-    lastBurst.current = performance.now();
+    lastToggle.current = performance.now();
   }, []);
 
   function toggle(event: MouseEvent) {
+    if (event.timeStamp - lastToggle.current < MIN_GAP_MS) return;
+    lastToggle.current = event.timeStamp;
     setIsFavorite(!isFavorite);
-    if (isFavorite || event.timeStamp - lastBurst.current < MIN_GAP_MS) return;
-    lastBurst.current = event.timeStamp;
-    setBurstCount(burstCount + 1);
+    if (!isFavorite) setBurstCount(burstCount + 1);
   }
 
   return (
