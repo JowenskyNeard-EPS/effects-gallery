@@ -1,0 +1,21 @@
+.light-sweep {
+  position: relative;
+  overflow: hidden;
+  padding: var(--space-4) var(--space-6);
+  border: 0;
+  border-radius: var(--radius-md);
+  background: var(--color-accent);
+  color: var(--color-on-accent);
+  font-family: var(--font-display);
+  font-size: var(--text-lg);
+  cursor: pointer;
+}
+
+.light-sweep__band {
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: 0;
+  width: 40%;
+  background: linear-gradient(90deg, transparent, var(--color-sheen), transparent);
+  pointer-events: none;
+}
