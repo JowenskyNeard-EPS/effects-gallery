@@ -1,0 +1,22 @@
+.particles {
+  display: grid;
+  gap: var(--space-5);
+  justify-items: center;
+}
+
+/* Every point stays within 7rem of the center, so the box holds the whole shape. */
+.particles__box {
+  position: relative;
+  width: 15rem;
+  height: 15rem;
+}
+
+/* Each dot starts at the center. Motion moves it out to its point. */
+.particles__dot {
+  position: absolute;
+  inset-block-start: calc(50% - 0.25rem);
+  inset-inline-start: calc(50% - 0.25rem);
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: var(--radius-full);
+}

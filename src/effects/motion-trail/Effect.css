@@ -1,0 +1,30 @@
+.motion-trail {
+  display: grid;
+  gap: var(--space-5);
+  justify-items: center;
+}
+
+/* Big enough for every stop plus one dot, so the dot never leaves it. */
+.motion-trail__track {
+  position: relative;
+  box-sizing: content-box;
+  width: 15.5rem;
+  height: 8.5rem;
+  padding: var(--space-4);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
+}
+
+.motion-trail__dot {
+  position: absolute;
+  inset-block-start: var(--space-4);
+  inset-inline-start: var(--space-4);
+  width: 1.5rem;
+  height: 1.5rem;
+  border-radius: var(--radius-full);
+  background: var(--color-accent);
+}
+
+.motion-trail__dot--copy {
+  background: var(--color-shape-1);
+}
