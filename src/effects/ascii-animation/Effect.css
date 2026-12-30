@@ -1,0 +1,24 @@
+.ascii-animation {
+  position: relative;
+  width: min(100%, 22rem);
+}
+
+/* The box keeps the clip's 3 by 4 shape at every width. */
+.ascii-animation__canvas {
+  display: block;
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+}
+
+/* The clip must stay in the page to keep playing in every browser, but nobody sees it. */
+.ascii-animation__video {
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline-start: 0;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+}

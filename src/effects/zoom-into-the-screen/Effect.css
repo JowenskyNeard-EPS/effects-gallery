@@ -1,0 +1,124 @@
+/* A fixed size. The desk scales inside it, so nothing around the effect moves. */
+.zoom-screen {
+  position: relative;
+  width: min(100%, 36rem);
+  aspect-ratio: 36 / 22;
+  overflow: hidden;
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
+}
+
+/* The only positioned box inside the frame, so offset values are measured from it. */
+.zoom-screen__desk {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(transparent 78%, var(--color-surface-strong) 78%);
+}
+
+.zoom-screen__laptop {
+  display: grid;
+  justify-items: center;
+  width: 60%;
+}
+
+/*
+ * The screen has the frame's shape, so at full size the site fills the frame. The bezel is
+ * a shadow outside the box, so it leaves the frame when the desk zooms in.
+ */
+.zoom-screen__screen {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 36 / 22;
+  overflow: hidden;
+  border-radius: var(--radius-sm) var(--radius-sm) 0 0;
+  background: var(--color-bg);
+  color: var(--color-text);
+  box-shadow: 0 0 0 0.35rem var(--color-text);
+}
+
+/* A clear button over the whole screen, so a click anywhere on it zooms in. */
+.zoom-screen__open {
+  position: absolute;
+  inset: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: zoom-in;
+}
+
+.zoom-screen__open:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 0.55rem;
+}
+
+.zoom-screen__site {
+  display: grid;
+  grid-template-rows: auto 1fr;
+  height: 100%;
+}
+
+.zoom-screen__nav {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-2);
+  padding: var(--space-1) var(--space-2);
+  border-bottom: 1px solid var(--color-border);
+  font-size: 0.45rem;
+}
+
+.zoom-screen__brand {
+  font-family: var(--font-display);
+}
+
+.zoom-screen__hero {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-2);
+  min-height: 0;
+}
+
+.zoom-screen__title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 0.8rem;
+  line-height: var(--leading-tight);
+}
+
+.zoom-screen__photo {
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  border-radius: var(--radius-sm);
+  object-fit: cover;
+}
+
+.zoom-screen__base {
+  width: 116%;
+  height: 0.5rem;
+  border-radius: 0 0 var(--radius-md) var(--radius-md);
+  background: var(--color-border-strong);
+}
+
+.zoom-screen__back {
+  position: absolute;
+  inset-block-end: var(--space-3);
+  inset-inline-end: var(--space-3);
+  padding: var(--space-1) var(--space-3);
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-full);
+  background: var(--color-bg);
+  color: var(--color-text);
+  font: inherit;
+  font-size: var(--text-sm);
+  cursor: pointer;
+}
+
+.zoom-screen__back:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 2px;
+}

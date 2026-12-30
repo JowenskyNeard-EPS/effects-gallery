@@ -1,0 +1,75 @@
+.galaxy-reveal {
+  display: grid;
+  gap: var(--space-3);
+  justify-items: center;
+  width: min(100%, 22rem);
+}
+
+/* The box keeps the photo's shape. cqw units size the lens from its width. */
+.galaxy-reveal__frame {
+  --lens-radius: 20cqw;
+  position: relative;
+  width: 100%;
+  aspect-ratio: 445 / 673;
+  overflow: hidden;
+  border-radius: var(--radius-lg);
+  background: var(--color-surface-strong);
+  container-type: inline-size;
+  cursor: crosshair;
+  /* A sideways finger moves the lens. Up and down still scroll the page. */
+  touch-action: pan-y;
+}
+
+.galaxy-reveal__frame:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 2px;
+}
+
+.galaxy-reveal__photo,
+.galaxy-reveal__lens-view,
+.galaxy-reveal__head,
+.galaxy-reveal__galaxy {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.galaxy-reveal__photo {
+  object-fit: cover;
+  user-select: none;
+}
+
+/* Motion clips this layer to the lens. */
+.galaxy-reveal__lens-view {
+  pointer-events: none;
+}
+
+/* Only the head shows the night inside it. The mask uses only the alpha of the color. */
+.galaxy-reveal__head {
+  mask-image: radial-gradient(ellipse 23% 14% at 24% 24%, var(--color-text) 80%, transparent 100%);
+}
+
+/* The same photo, darkened like the night sky, so the stone still shows around the stars. */
+.galaxy-reveal__photo--night {
+  filter: grayscale(1) brightness(0.22) contrast(1.4);
+}
+
+/* Motion sets left and top. */
+.galaxy-reveal__ring {
+  position: absolute;
+  width: calc(var(--lens-radius) * 2);
+  aspect-ratio: 1;
+  border: 2px solid var(--color-bg);
+  border-radius: var(--radius-full);
+  box-shadow: var(--shadow-md);
+  translate: -50% -50%;
+  pointer-events: none;
+}
+
+.galaxy-reveal__hint {
+  margin: 0;
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+}
