@@ -6,7 +6,7 @@ needs.
 
 ## Start
 
-You need Node 24 or newer.
+You need Node 24.2 or newer.
 
 ```bash
 npm ci
