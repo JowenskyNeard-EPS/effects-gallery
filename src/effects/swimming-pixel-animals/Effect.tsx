@@ -108,7 +108,7 @@ function Pixels({ animal, facingRight }: { animal: Animal; facingRight: boolean 
           y={y}
           width={runWidth}
           height={1}
-          fill={kind === 'e' ? 'var(--color-text)' : `var(--color-${animal.colors[kind as 'b' | 'f']})`}
+          style={{ fill: kind === 'e' ? 'var(--color-text)' : `var(--color-${animal.colors[kind as 'b' | 'f']})` }}
         />
       ))}
     </svg>

@@ -1,4 +1,11 @@
-import { animate, motion, useMotionValue, useMotionValueEvent, useTransform } from 'motion/react';
+import {
+  animate,
+  motion,
+  useMotionValue,
+  useMotionValueEvent,
+  useTransform,
+  type MotionStyle,
+} from 'motion/react';
 import { useEffect, useRef, type KeyboardEvent, type PointerEvent } from 'react';
 import { SceneArt } from '../../lib/SceneArt';
 import { useReducedMotion } from '../../lib/useReducedMotion';
@@ -28,6 +35,12 @@ export function BeforeAndAfterHero() {
   const position = useMotionValue(START);
   const clip = useTransform(position, (value) => `inset(0 0 0 ${value}%)`);
   const left = useTransform(position, (value) => `${value}%`);
+  // The line goes to the very edge, but the grip and its focus ring stop 1.5rem short, so
+  // the frame never cuts them off. 1cqw is 1% of the frame's width.
+  const gripShift = useTransform(
+    position,
+    (value) => `calc(clamp(1.5rem, ${value}cqw, 100cqw - 1.5rem) - ${value}cqw)`,
+  );
   const frameRef = useRef<HTMLDivElement>(null);
   const handleRef = useRef<HTMLDivElement>(null);
   const dragging = useRef(false);
@@ -80,7 +93,7 @@ export function BeforeAndAfterHero() {
         dragging.current = true;
         event.currentTarget.setPointerCapture(event.pointerId);
         // Focus lets the arrow keys take over after a drag.
-        handleRef.current?.focus();
+        handleRef.current?.focus({ preventScroll: true });
         followPointer(event);
       }}
       onPointerMove={(event) => dragging.current && followPointer(event)}
@@ -107,7 +120,8 @@ export function BeforeAndAfterHero() {
       <motion.div
         ref={handleRef}
         className="before-and-after__handle"
-        style={{ left, x: '-50%' }}
+        // Motion sets CSS variables too, but its types only list known properties.
+        style={{ left, x: '-50%', '--grip-shift': gripShift } as MotionStyle}
         role="slider"
         tabIndex={0}
         aria-label="Divider between the old and new hero"

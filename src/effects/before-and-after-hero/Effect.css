@@ -10,6 +10,8 @@
   /* A sideways drag moves the divider. A drag up or down still scrolls the page. */
   touch-action: pan-y;
   user-select: none;
+  /* Lets the grip measure the frame with cqw units. */
+  container-type: inline-size;
 }
 
 .before-and-after__hero {
@@ -102,4 +104,6 @@
   color: var(--color-text);
   font-size: var(--text-lg);
   line-height: 1;
+  /* Motion sets --grip-shift, which keeps the grip inside the frame at the ends. */
+  translate: var(--grip-shift, 0) 0;
 }
