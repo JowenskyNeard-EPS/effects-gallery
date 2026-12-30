@@ -30,14 +30,3 @@
   color: var(--color-text);
   font-family: var(--font-display);
 }
-
-.mask-transition__button {
-  padding: var(--space-3) var(--space-5);
-  border: 0;
-  border-radius: var(--radius-md);
-  background: var(--color-accent);
-  color: var(--color-on-accent);
-  font-family: var(--font-display);
-  font-size: var(--text-md);
-  cursor: pointer;
-}

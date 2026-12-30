@@ -61,14 +61,3 @@
   border: 3px solid var(--color-bg);
   outline: 1px dashed var(--color-border-strong);
 }
-
-.flip__button {
-  padding: var(--space-3) var(--space-5);
-  border: 0;
-  border-radius: var(--radius-md);
-  background: var(--color-accent);
-  color: var(--color-on-accent);
-  font-family: var(--font-display);
-  font-size: var(--text-md);
-  cursor: pointer;
-}

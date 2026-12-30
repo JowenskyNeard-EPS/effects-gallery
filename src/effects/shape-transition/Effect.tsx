@@ -1,5 +1,6 @@
 import { motion } from 'motion/react';
 import { useState } from 'react';
+import { MainButton } from '../../lib/MainButton';
 import { SceneArt } from '../../lib/SceneArt';
 import { useReducedMotion } from '../../lib/useReducedMotion';
 import { duration, easing } from '../../tokens/generated/tokens';
@@ -80,13 +81,11 @@ export function ShapeTransition() {
       <p className="visually-hidden" aria-live="polite">
         Scene: {sceneAt(step).name}
       </p>
-      <button
-        type="button"
-        className="shape-transition__button"
+      <MainButton
         onClick={() => setStep((n) => n + 1)}
       >
         Next scene
-      </button>
+      </MainButton>
     </div>
   );
 }

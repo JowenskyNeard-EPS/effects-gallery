@@ -1,5 +1,6 @@
 import { motion } from 'motion/react';
 import { useState } from 'react';
+import { MainButton } from '../../lib/MainButton';
 import { SceneArt } from '../../lib/SceneArt';
 import { useReducedMotion } from '../../lib/useReducedMotion';
 import { duration, easing } from '../../tokens/generated/tokens';
@@ -48,9 +49,9 @@ export function Flip() {
       <p className="visually-hidden" aria-live="polite">
         The {showsBack ? 'back' : 'front'} of the card is showing.
       </p>
-      <button type="button" className="flip__button" onClick={() => setTurns((n) => n + 1)}>
+      <MainButton onClick={() => setTurns((n) => n + 1)}>
         Turn card over
-      </button>
+      </MainButton>
     </div>
   );
 }

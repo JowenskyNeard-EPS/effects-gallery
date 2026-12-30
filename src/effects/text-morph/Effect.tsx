@@ -1,5 +1,6 @@
 import { AnimatePresence, motion } from 'motion/react';
 import { useEffect, useState } from 'react';
+import { MainButton } from '../../lib/MainButton';
 import { useReducedMotion } from '../../lib/useReducedMotion';
 import { duration, easing } from '../../tokens/generated/tokens';
 import './Effect.css';
@@ -69,9 +70,9 @@ export function TextMorph({ words }: TextMorphProps) {
           })}
         </AnimatePresence>
       </span>
-      <button className="text-morph__button" type="button" onClick={() => setStep(step + 1)}>
+      <MainButton onClick={() => setStep(step + 1)}>
         Change the word
-      </button>
+      </MainButton>
     </div>
   );
 }

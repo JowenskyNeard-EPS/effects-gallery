@@ -1,5 +1,6 @@
 import { motion, type Easing } from 'motion/react';
 import { useState } from 'react';
+import { MainButton } from '../../lib/MainButton';
 import { useReducedMotion } from '../../lib/useReducedMotion';
 import { duration } from '../../tokens/generated/tokens';
 import './Effect.css';
@@ -66,9 +67,9 @@ export function ArcPaths() {
           );
         })}
       </div>
-      <button type="button" className="arc-paths__button" onClick={() => setIsDone(!isDone)}>
+      <MainButton onClick={() => setIsDone(!isDone)}>
         {isDone ? 'Move back to To do' : 'Move to Done'}
-      </button>
+      </MainButton>
       <span className="visually-hidden" role="status">
         {isDone ? '3 items in Done' : '3 items in To do'}
       </span>
