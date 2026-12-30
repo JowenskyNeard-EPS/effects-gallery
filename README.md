@@ -29,8 +29,7 @@ accessibility check needs the built site and Chromium. You install Chromium only
 
 ## Status
 
-- **Built:** Count up, Typewriter and Light sweep.
-- **Next:** the other 24 Phase 1 effects.
+- **Built:** all 27 Phase 1 effects.
 - **Later:** the 23 ideas in [the backlog](docs/EFFECTS-BACKLOG.md).
 
 ## Read more
@@ -44,3 +43,5 @@ accessibility check needs the built site and Chromium. You install Chromium only
 - Colors: [Flexoki](https://github.com/kepano/flexoki) by Steph Ango, MIT
 - Font: [Departure Mono](https://departuremono.com) by Helena Zhang, SIL Open Font License
 - Animation: [Motion](https://motion.dev), MIT
+- Scroll timelines: [GSAP](https://gsap.com), free under its
+  [standard license](https://gsap.com/standard-license)
