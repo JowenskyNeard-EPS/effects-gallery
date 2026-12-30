@@ -1,0 +1,43 @@
+/* The drawing is 360 by 220 units, so 1 unit is 1px at the default text size. */
+.venom-button {
+  display: grid;
+  place-items: center;
+  width: min(100%, 22.5rem);
+  aspect-ratio: 360 / 220;
+}
+
+/* The drawing and the button share one cell, so the button sits on the drawn body. */
+.venom-button__drawing,
+.venom-button__button {
+  grid-area: 1 / 1;
+}
+
+.venom-button__drawing {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.venom-button__body,
+.venom-button__tip {
+  fill: var(--color-text);
+}
+
+.venom-button__tendril {
+  fill: none;
+  stroke: var(--color-text);
+  stroke-linecap: round;
+  stroke-width: 9;
+}
+
+/* 144 by 48 units, the size of the drawn body, as a share of the drawing. */
+.venom-button__button {
+  width: 40%;
+  height: 21.8%;
+  border: 0;
+  border-radius: var(--radius-full);
+  background: var(--color-text);
+  color: var(--color-bg);
+  font: inherit;
+  cursor: pointer;
+}
