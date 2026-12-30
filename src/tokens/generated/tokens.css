@@ -1,0 +1,133 @@
+/* Generated from tokens/tokens.source.ts by `npm run tokens`. Do not edit. */
+
+:root {
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+  --space-8: 4rem;
+  --font-display: 'Departure Mono', ui-monospace, monospace;
+  --font-body: system-ui, -apple-system, sans-serif;
+  --text-sm: 0.875rem;
+  --text-md: 1rem;
+  --text-lg: 1.25rem;
+  --text-xl: 1.75rem;
+  --text-2xl: 2.5rem;
+  --text-3xl: 4rem;
+  --leading-tight: 1.15;
+  --leading-body: 1.55;
+  --radius-sm: 0.25rem;
+  --radius-md: 0.5rem;
+  --radius-lg: 1rem;
+  --radius-full: 999px;
+  --shadow-sm: 0 1px 2px var(--color-shadow);
+  --shadow-md: 0 6px 20px var(--color-shadow);
+  --z-base: 0;
+  --z-raised: 1;
+  --z-overlay: 10;
+  --duration-fast: 150ms;
+  --duration-base: 250ms;
+  --duration-slow: 500ms;
+  --duration-slower: 900ms;
+  --duration-long: 1600ms;
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in: cubic-bezier(0.7, 0, 0.84, 0);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --ease-overshoot: cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* sRGB fallback for browsers without oklch(). */
+:root,
+[data-theme='light'] {
+  color-scheme: light;
+  --color-bg: #fffcf0;
+  --color-surface: #f2f0e5;
+  --color-surface-strong: #e6e4d9;
+  --color-text: #100f0f;
+  --color-text-muted: #575653;
+  --color-border: #cecdc3;
+  --color-border-strong: #878580;
+  --color-accent: #205ea6;
+  --color-on-accent: #fffcf0;
+  --color-focus: #205ea6;
+  --color-shape-1: #24837b;
+  --color-shape-2: #a02f6f;
+  --color-shape-3: #ad8301;
+  --color-shape-4: #5e409d;
+  --color-shape-5: #66800b;
+  --color-shape-6: #bc5215;
+  --color-sheen: #fffcf08c;
+  --color-shadow: #100f0f33;
+}
+
+[data-theme='dark'] {
+  color-scheme: dark;
+  --color-bg: #100f0f;
+  --color-surface: #1c1b1a;
+  --color-surface-strong: #282726;
+  --color-text: #cecdc3;
+  --color-text-muted: #9f9d96;
+  --color-border: #403e3c;
+  --color-border-strong: #878580;
+  --color-accent: #66a0c8;
+  --color-on-accent: #100f0f;
+  --color-focus: #66a0c8;
+  --color-shape-1: #3aa99f;
+  --color-shape-2: #ce5d97;
+  --color-shape-3: #d0a215;
+  --color-shape-4: #8b7ec8;
+  --color-shape-5: #879a39;
+  --color-shape-6: #da702c;
+  --color-sheen: #fffcf08c;
+  --color-shadow: #100f0f33;
+}
+
+@supports (color: oklch(0 0 0)) {
+  :root,
+  [data-theme='light'] {
+    color-scheme: light;
+    --color-bg: oklch(0.9901 0.0161 95.22);
+    --color-surface: oklch(0.9537 0.0147 98.29);
+    --color-surface-strong: oklch(0.9174 0.0149 98.3);
+    --color-text: oklch(0.1696 0.0017 17.32);
+    --color-text-muted: oklch(0.4531 0.005 91.5);
+    --color-border: oklch(0.8463 0.0137 102.05);
+    --color-border-strong: oklch(0.6169 0.0078 88.67);
+    --color-accent: oklch(0.4818 0.1315 254.79);
+    --color-on-accent: oklch(0.9901 0.0161 95.22);
+    --color-focus: oklch(0.4818 0.1315 254.79);
+    --color-shape-1: oklch(0.5544 0.0863 186.74);
+    --color-shape-2: oklch(0.4954 0.1614 349.76);
+    --color-shape-3: oklch(0.6333 0.1295 85.81);
+    --color-shape-4: oklch(0.454 0.1451 294.83);
+    --color-shape-5: oklch(0.5593 0.1335 122.92);
+    --color-shape-6: oklch(0.5665 0.1523 45.02);
+    --color-sheen: oklch(0.9901 0.0161 95.22 / 0.55);
+    --color-shadow: oklch(0.1696 0.0017 17.32 / 0.2);
+  }
+
+  [data-theme='dark'] {
+    color-scheme: dark;
+    --color-bg: oklch(0.1696 0.0017 17.32);
+    --color-surface: oklch(0.2228 0.0025 67.7);
+    --color-surface-strong: oklch(0.2734 0.0023 67.73);
+    --color-text: oklch(0.8463 0.0137 102.05);
+    --color-text-muted: oklch(0.6956 0.0103 93.62);
+    --color-border: oklch(0.3651 0.0044 67.69);
+    --color-border-strong: oklch(0.6169 0.0078 88.67);
+    --color-accent: oklch(0.6815 0.0849 239.8);
+    --color-on-accent: oklch(0.1696 0.0017 17.32);
+    --color-focus: oklch(0.6815 0.0849 239.8);
+    --color-shape-1: oklch(0.6701 0.0999 186.58);
+    --color-shape-2: oklch(0.6348 0.1565 350.47);
+    --color-shape-3: oklch(0.7346 0.1462 87.46);
+    --color-shape-4: oklch(0.6348 0.1098 291);
+    --color-shape-5: oklch(0.6513 0.1242 119.38);
+    --color-shape-6: oklch(0.6576 0.1539 49.3);
+    --color-sheen: oklch(0.9901 0.0161 95.22 / 0.55);
+    --color-shadow: oklch(0.1696 0.0017 17.32 / 0.2);
+  }
+}
