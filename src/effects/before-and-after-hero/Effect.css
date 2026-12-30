@@ -81,6 +81,16 @@
   background: linear-gradient(var(--color-text), var(--color-text)) center / 2px 100% no-repeat;
 }
 
+/* The frame clips the tall handle, so the focus ring goes on the grip instead. */
+.before-and-after__handle:focus-visible {
+  outline: none;
+}
+
+.before-and-after__handle:focus-visible .before-and-after__grip {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 2px;
+}
+
 .before-and-after__grip {
   display: grid;
   place-items: center;

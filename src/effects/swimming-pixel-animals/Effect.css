@@ -4,7 +4,8 @@
   justify-items: center;
 }
 
-/* 24 by 14 rem. Every spot in the code keeps the animals inside this box. */
+/* 24 by 14 rem. At full width every spot keeps the animals inside. On a narrower screen
+   the sea shrinks and cuts off animals near the right edge. */
 .pixel-animals__sea {
   position: relative;
   display: grid;

@@ -60,8 +60,8 @@ const ANIMALS = [
 ] as const;
 
 /**
- * Where each animal is, in rem from the top left of the 24 by 14 sea. Every spot keeps
- * the whole animal inside the sea. Some spots are partly behind the page.
+ * Where each animal is, in rem from the top left of the 24 by 14 sea. At full width every
+ * spot keeps the whole animal inside the sea. Some spots are partly behind the page.
  */
 const ENTRANCES = [
   { x: -5, y: 1.5 },

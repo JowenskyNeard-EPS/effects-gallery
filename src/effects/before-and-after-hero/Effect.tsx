@@ -75,6 +75,8 @@ export function BeforeAndAfterHero() {
       className="before-and-after"
       onPointerDown={(event) => {
         if (event.button !== 0) return;
+        // Without this, the mouse press that follows would take focus off the handle.
+        event.preventDefault();
         dragging.current = true;
         event.currentTarget.setPointerCapture(event.pointerId);
         // Focus lets the arrow keys take over after a drag.

@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useId, useRef } from 'react';
 import { runDotCanvas, type DotScene, type Probe } from '../../lib/dotCanvas';
 import { useReducedMotion } from '../../lib/useReducedMotion';
 import './Effect.css';
@@ -64,6 +64,7 @@ function createScene(): DotScene<(typeof COLORS)[number]> {
 export function HeatMap() {
   const reducedMotion = useReducedMotion();
   const canvasRef = useRef<HTMLCanvasElement>(null);
+  const hintId = useId();
 
   useEffect(() => {
     if (!canvasRef.current) return;
@@ -79,11 +80,12 @@ export function HeatMap() {
         ref={canvasRef}
         className="heat-map__canvas"
         role="img"
-        aria-label="A grid of dots that warm from blue to yellow where you point"
+        aria-label="A grid of dots that warm from teal to yellow where you point"
         tabIndex={reducedMotion ? undefined : 0}
+        aria-describedby={reducedMotion ? undefined : hintId}
       />
       {!reducedMotion && (
-        <p className="heat-map__hint">Point at the dots, or select them and use the arrow keys.</p>
+        <p id={hintId} className="heat-map__hint">Point at the dots, or select them and use the arrow keys.</p>
       )}
     </div>
   );

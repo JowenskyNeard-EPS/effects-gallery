@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useId, useRef } from 'react';
 import { runDotCanvas, type DotScene, type Probe } from '../../lib/dotCanvas';
 import { useReducedMotion } from '../../lib/useReducedMotion';
 import './Effect.css';
@@ -86,6 +86,7 @@ function createScene(): DotScene<'accent'> {
 export function HalftoneHover() {
   const reducedMotion = useReducedMotion();
   const canvasRef = useRef<HTMLCanvasElement>(null);
+  const hintId = useId();
 
   useEffect(() => {
     if (!canvasRef.current) return;
@@ -103,9 +104,10 @@ export function HalftoneHover() {
         role="img"
         aria-label="A halftone print of a sun over the ground. The dots move away from the pointer and spring back."
         tabIndex={reducedMotion ? undefined : 0}
+        aria-describedby={reducedMotion ? undefined : hintId}
       />
       {!reducedMotion && (
-        <p className="halftone-hover__hint">Point at the print, or select it and use the arrow keys.</p>
+        <p id={hintId} className="halftone-hover__hint">Point at the print, or select it and use the arrow keys.</p>
       )}
     </div>
   );

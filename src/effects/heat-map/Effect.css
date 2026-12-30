@@ -11,8 +11,8 @@
   aspect-ratio: 7 / 4;
   border-radius: var(--radius-md);
   background: var(--color-surface);
-  /* A finger on the dots moves the heat, not the page. */
-  touch-action: none;
+  /* A sideways finger moves the effect. Up and down still scroll the page. */
+  touch-action: pan-y;
 }
 
 .heat-map__hint {
