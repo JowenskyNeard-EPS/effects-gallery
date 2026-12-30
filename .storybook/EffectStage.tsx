@@ -1,4 +1,4 @@
-import { Fragment, useLayoutEffect, useState, type ReactNode } from 'react';
+import { Fragment, useLayoutEffect, useRef, useState, type MouseEvent, type ReactNode } from 'react';
 import { ReducedMotionContext } from '../src/lib/useReducedMotion';
 
 interface EffectStageProps {
@@ -8,13 +8,26 @@ interface EffectStageProps {
   children: ReactNode;
 }
 
+/**
+ * Holding Enter on Replay clicks it many times per second. This gap keeps effects that
+ * flash, such as Burst, at 3 flashes per second or fewer.
+ */
+const MIN_REPLAY_GAP_MS = 400;
+
 /** Frames every story and gives it a Replay button. */
 export function EffectStage({ theme, reducedMotion, children }: EffectStageProps) {
   const [run, setRun] = useState(0);
+  const lastReplay = useRef(-MIN_REPLAY_GAP_MS);
 
   useLayoutEffect(() => {
     document.documentElement.dataset.theme = theme;
   }, [theme]);
+
+  function replay(event: MouseEvent) {
+    if (event.timeStamp - lastReplay.current < MIN_REPLAY_GAP_MS) return;
+    lastReplay.current = event.timeStamp;
+    setRun(run + 1);
+  }
 
   return (
     <ReducedMotionContext value={reducedMotion}>
@@ -23,7 +36,7 @@ export function EffectStage({ theme, reducedMotion, children }: EffectStageProps
           {/* A new key remounts the effect, so it starts again from its first frame. */}
           <Fragment key={run}>{children}</Fragment>
         </div>
-        <button className="stage__replay" type="button" onClick={() => setRun(run + 1)}>
+        <button className="stage__replay" type="button" onClick={replay}>
           Replay
         </button>
       </div>
