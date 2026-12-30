@@ -1,0 +1,31 @@
+.odometer {
+  display: grid;
+  gap: var(--space-3);
+  justify-items: center;
+  margin: 0;
+}
+
+.odometer__number {
+  display: flex;
+  gap: 0.08em;
+  align-items: end;
+  font-family: var(--font-display);
+  font-size: clamp(var(--text-xl), 11vw, var(--text-3xl));
+  line-height: 1.4;
+}
+
+.odometer__wheel {
+  overflow: hidden;
+  height: 1lh;
+  padding-inline: 0.12em;
+  border-radius: var(--radius-md);
+  background: var(--color-surface-strong);
+}
+
+.odometer__strip {
+  display: grid;
+}
+
+.odometer__label {
+  color: var(--color-text-muted);
+}

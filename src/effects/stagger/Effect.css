@@ -1,0 +1,68 @@
+.stagger {
+  --button-size: 4.25rem;
+
+  position: relative;
+  /* The full fan: a radius of 8rem on each side, plus half a button at each end. */
+  width: calc(16rem + var(--button-size));
+  height: calc(8rem + var(--button-size));
+}
+
+.stagger__list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.stagger__menu,
+.stagger__item {
+  position: absolute;
+  inset-block-end: 0;
+  inset-inline-start: calc(50% - var(--button-size) / 2);
+}
+
+.stagger__menu,
+.stagger__action {
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  box-sizing: border-box;
+  width: var(--button-size);
+  height: var(--button-size);
+  padding: 0;
+  border-radius: var(--radius-full);
+  font: inherit;
+  cursor: pointer;
+}
+
+.stagger__menu {
+  z-index: var(--z-raised);
+  border: 0;
+  background: var(--color-accent);
+  color: var(--color-on-accent);
+}
+
+.stagger__action {
+  border: 1px solid var(--color-border-strong);
+  background: var(--color-surface);
+  color: var(--color-text);
+  font-size: var(--text-sm);
+  line-height: var(--leading-tight);
+}
+
+.stagger__action:hover {
+  background: var(--color-surface-strong);
+}
+
+.stagger__plus {
+  display: grid;
+}
+
+.stagger__icon {
+  width: 1.5rem;
+  height: 1.5rem;
+  fill: none;
+  stroke: currentcolor;
+  stroke-width: 1.75;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}

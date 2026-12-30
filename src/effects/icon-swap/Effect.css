@@ -1,0 +1,50 @@
+.icon-swap {
+  display: flex;
+  gap: var(--space-4);
+  align-items: center;
+  padding: var(--space-3);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
+}
+
+.icon-swap__cover {
+  overflow: hidden;
+  width: 4.5rem;
+  height: 4.5rem;
+  border-radius: var(--radius-md);
+}
+
+.icon-swap__track {
+  display: grid;
+}
+
+.icon-swap__title {
+  font-family: var(--font-display);
+}
+
+.icon-swap__artist {
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+}
+
+.icon-swap__button {
+  display: grid;
+  place-items: center;
+  width: 4rem;
+  height: 4rem;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-full);
+  background: var(--color-accent);
+  color: var(--color-on-accent);
+  cursor: pointer;
+}
+
+/* Both icons share one grid cell, so one can blur into the other. */
+.icon-swap__icon {
+  grid-area: 1 / 1;
+  width: 2.25rem;
+  height: 2.25rem;
+  fill: currentcolor;
+}

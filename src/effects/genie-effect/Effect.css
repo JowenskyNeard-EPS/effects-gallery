@@ -1,0 +1,59 @@
+.genie-effect {
+  position: relative;
+  width: 288px;
+  height: 276px;
+}
+
+.genie-effect__card {
+  display: grid;
+  grid-template-rows: 1fr auto auto;
+  box-sizing: border-box;
+  width: 288px;
+  height: 176px;
+  padding: var(--space-3);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface-strong);
+  color: var(--color-text);
+  font-size: var(--text-sm);
+}
+
+.genie-effect__art {
+  overflow: hidden;
+  margin-block-end: var(--space-2);
+  border-radius: var(--radius-md);
+}
+
+.genie-effect__title {
+  font-family: var(--font-display);
+  font-size: var(--text-md);
+}
+
+.genie-effect__slices {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.genie-effect__slice {
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline-start: 0;
+  overflow: hidden;
+  width: 288px;
+  transform-origin: 0 0;
+}
+
+/* Centered on the mouth of the funnel, 228px from the left. */
+.genie-effect__button {
+  position: absolute;
+  inset-block-end: 0;
+  inset-inline-start: 168px;
+  width: 120px;
+  height: 44px;
+  border: 0;
+  border-radius: var(--radius-full);
+  background: var(--color-accent);
+  color: var(--color-on-accent);
+  font: inherit;
+  cursor: pointer;
+}

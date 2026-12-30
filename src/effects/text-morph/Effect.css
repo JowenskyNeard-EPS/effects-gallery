@@ -1,0 +1,29 @@
+.text-morph {
+  display: grid;
+  gap: var(--space-6);
+  justify-items: center;
+}
+
+.text-morph__word {
+  position: relative;
+  height: 1lh;
+  font-family: var(--font-display);
+  font-size: clamp(var(--text-2xl), 12vw, var(--text-3xl));
+  line-height: var(--leading-tight);
+}
+
+.text-morph__letter {
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline-start: 0;
+}
+
+.text-morph__button {
+  padding: var(--space-3) var(--space-5);
+  border: 0;
+  border-radius: var(--radius-full);
+  background: var(--color-accent);
+  color: var(--color-on-accent);
+  font: inherit;
+  cursor: pointer;
+}
