@@ -2,7 +2,10 @@
   width: min(24rem, 100%);
 }
 
+/* Above the line, so the line never covers a button or its focus ring. */
 .liquid-motion__options {
+  position: relative;
+  z-index: var(--z-raised);
   display: grid;
   grid-template-columns: repeat(4, 1fr);
 }
@@ -33,6 +36,7 @@
   position: relative;
   height: 2.75rem;
   margin-block-start: calc(-1 * var(--space-4));
+  pointer-events: none;
 }
 
 /* One option wide. Motion moves it by its own width to reach the next option. */

@@ -29,6 +29,8 @@ export function ZoomThrough() {
   const [step, setStep] = useState(1);
   // Two older scenes stay below, so a quick second click does not cut the first change.
   const visibleSteps = reducedMotion ? [step] : [step - 2, step - 1, step];
+  // Only the change on mount waits, so the page has a moment to settle first.
+  const delay = step === 1 ? duration.slow : 0;
 
   return (
     <div className="zoom-through">
@@ -37,8 +39,6 @@ export function ZoomThrough() {
           .filter((n) => n >= 0)
           .map((n) => {
             const isHere = n === step;
-            // Only the change on mount waits, so the page has a moment to settle first.
-            const delay = step === 1 ? duration.slow : 0;
             return (
               <motion.div
                 key={n}

@@ -50,7 +50,7 @@ export function MotionTrail() {
         initial={reducedMotion ? false : { x: rem(from.x), y: rem(from.y) }}
         animate={reducedMotion ? still : { x: rem(to.x), y: rem(to.y) }}
         // The farthest copy leaves last, so the copies spread out along the path.
-        transition={moveAfter(firstDelay + (COPIES - i) * COPY_LAG)}
+        transition={reducedMotion ? { duration: 0 } : moveAfter(firstDelay + (COPIES - i) * COPY_LAG)}
       />
     );
   });
@@ -63,7 +63,7 @@ export function MotionTrail() {
           className="motion-trail__dot"
           initial={reducedMotion ? false : { x: rem(from.x), y: rem(from.y) }}
           animate={{ x: rem(to.x), y: rem(to.y) }}
-          transition={moveAfter(firstDelay)}
+          transition={reducedMotion ? { duration: 0 } : moveAfter(firstDelay)}
         />
       </div>
       <p className="visually-hidden" aria-live="polite">

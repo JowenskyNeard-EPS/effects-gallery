@@ -7,7 +7,7 @@ import './Effect.css';
 
 type Point = [x: number, y: number];
 
-// A multiple of 10, so every tip and notch of the star gets a dot.
+/** A multiple of 10, so every tip and notch of the star gets a dot. */
 const COUNT = 80;
 /** Half the box, in rem. Points stay inside it so nothing spills over the page. */
 const REACH = 7;
@@ -93,12 +93,16 @@ export function Particles() {
               style={{ background: `var(--color-shape-${(i % 6) + 1})` }}
               initial={reducedMotion ? false : { x: rem(startX), y: rem(startY), scale: 0 }}
               animate={{ x: rem(x), y: rem(y), scale: 1 }}
-              transition={{
-                duration: duration.long,
-                // Each dot starts at its own time, so the shape builds up like a texture.
-                delay: DELAYS[i]! + (step === 0 ? duration.slow : 0),
-                ease: easing.out,
-              }}
+              transition={
+                reducedMotion
+                  ? { duration: 0 }
+                  : {
+                      duration: duration.long,
+                      // Each dot starts at its own time, so the shape builds up like a texture.
+                      delay: DELAYS[i]! + (step === 0 ? duration.slow : 0),
+                      ease: easing.out,
+                    }
+              }
             />
           );
         })}

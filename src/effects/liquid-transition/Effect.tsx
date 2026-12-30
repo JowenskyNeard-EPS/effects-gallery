@@ -40,7 +40,7 @@ const band = (top: number, bottom: number, phase: number) =>
 
 /**
  * The liquid rises from below, covers the frame, then leaves through the top. Edges sit
- * 12 units past the frame, more than the waves bend, so no gap shows while it covers.
+ * at least 12 units past the frame, more than the waves bend, so no gap shows while it covers.
  */
 const RISE = [band(112, 114, 1), band(-12, 114, -1), band(-12, 114, 1), band(-14, -12, -1)];
 
